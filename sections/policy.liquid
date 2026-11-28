@@ -1,0 +1,46 @@
+<section class="full-width grid grid-cols-section border-b border-vx-white/12 bg-vx-black">
+  <div class="col-[2] mx-auto grid w-full max-w-faq gap-10 py-mission-y">
+    {%- if page.content != blank -%}
+      <div class="grid gap-3 text-vx-white/78 [&_a]:text-vx-lime [&_a]:underline [&_a]:underline-offset-2 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-vx-white">
+        {{ page.content }}
+      </div>
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      {%- if block.settings.heading != blank or block.settings.text != blank -%}
+        <div
+          class="grid gap-3 border-t border-vx-white/12 pt-8 first:border-t-0 first:pt-0"
+          data-reveal
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.heading != blank -%}
+            <h2 class="font-display text-xl font-bold tracking-soft">{{ block.settings.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <div class="grid gap-3 text-vx-white/78 [&_a]:text-vx-lime [&_a]:underline [&_a]:underline-offset-2">
+              {{ block.settings.text }}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.policy.name",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "topic",
+      "name": "t:sections.policy.topic",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "t:labels.heading" },
+        { "type": "richtext", "id": "text", "label": "t:labels.text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:sections.policy.name" }]
+}
+{% endschema %}

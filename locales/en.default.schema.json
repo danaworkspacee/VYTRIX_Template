@@ -41,6 +41,7 @@
     "input_corner_radius": "Input corner radius",
     "layout_direction": "Layout direction",
     "menu": "Menu",
+    "customer_account_menu": "Customer account menu",
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
@@ -58,8 +59,12 @@
     "copyright_note": "Copyright note",
     "heading": "Heading",
     "eyebrow": "Eyebrow text",
+    "free_shipping_threshold": "Free shipping threshold (USD)",
+    "free_shipping_threshold_info": "Shows a progress bar in the cart. Leave at 0 to hide it. Only set a value that matches your real shipping offer.",
+    "support_email": "Support email",
+    "support_email_info": "Shown on the contact page. Placeholder for the simulated project, replace with the verified support address before launch.",
     "support_note": "Support hours",
-    "support_note_info": "Only shown when filled in. Email and phone come from the store settings.",
+    "support_note_info": "Shown under the phone details when filled in, for example opening days and hours. Email, phone and address come from the store settings.",
     "fallback_image": "Bundled image",
     "question": "Question",
     "answer": "Answer",
@@ -99,7 +104,8 @@
   "options": {
     "fallback_image": {
       "about": "Athletes",
-      "gym": "Gym"
+      "gym": "Gym",
+      "lift": "Deadlift"
     },
     "alignment": {
       "left": "Left",
@@ -153,8 +159,18 @@
     "mission": {
       "name": "Mission"
     },
+    "cart_drawer": {
+      "name": "Cart drawer"
+    },
+    "main_cart": {
+      "name": "Cart"
+    },
     "contact": {
       "name": "Contact form"
+    },
+    "policy": {
+      "name": "Policy content",
+      "topic": "Topic"
     },
     "faq": {
       "name": "FAQ",

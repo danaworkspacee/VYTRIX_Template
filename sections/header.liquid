@@ -128,13 +128,18 @@
           </button>
 
           {%- if shop.customer_accounts_enabled -%}
-            <a
-              href="{{ routes.account_url }}"
-              class="{{ icon_btn_class }} hidden lg:grid"
+            <shopify-account
+              menu="{{ section.settings.customer_account_menu }}"
+              class="{{ icon_btn_class }}"
               aria-label="{{ 'header.account' | t }}"
             >
-              {% render 'icon', name: 'user' %}
-            </a>
+              <span
+                slot="signed-out-avatar"
+                class="pointer-events-none grid place-items-center text-xl text-vx-white transition-colors duration-250 ease-vx [shopify-account:hover_&]:text-vx-lime"
+              >
+                {% render 'icon', name: 'user' %}
+              </span>
+            </shopify-account>
           {%- endif -%}
 
           <a
@@ -383,6 +388,12 @@
       "id": "menu",
       "label": "t:labels.menu",
       "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "customer_account_menu",
+      "label": "t:labels.customer_account_menu",
+      "default": "customer-account-main-menu"
     },
     {
       "type": "text",

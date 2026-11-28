@@ -1,7 +1,13 @@
 {%- liquid
   assign fallback_asset = 'about.png'
+  assign fallback_width = 1672
+  assign fallback_height = 941
   if section.settings.fallback_image == 'gym'
     assign fallback_asset = 'contact.png'
+  elsif section.settings.fallback_image == 'lift'
+    assign fallback_asset = 'collections.jpeg'
+    assign fallback_width = 2752
+    assign fallback_height = 1536
   endif
 -%}
 
@@ -10,8 +16,8 @@
     {% render 'media',
       image: section.settings.image,
       fallback: fallback_asset,
-      fallback_width: 1672,
-      fallback_height: 941,
+      fallback_width: fallback_width,
+      fallback_height: fallback_height,
       alt: section.settings.image_alt,
       class: 'size-full object-cover object-banner',
       loading: 'eager',
@@ -61,7 +67,8 @@
       "label": "t:labels.fallback_image",
       "options": [
         { "value": "about", "label": "t:options.fallback_image.about" },
-        { "value": "gym", "label": "t:options.fallback_image.gym" }
+        { "value": "gym", "label": "t:options.fallback_image.gym" },
+        { "value": "lift", "label": "t:options.fallback_image.lift" }
       ],
       "default": "about"
     },

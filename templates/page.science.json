@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "fallback_image": "lift",
+        "image_alt": "Athlete preparing for a heavy deadlift",
+        "eyebrow": "Science",
+        "heading_line_1": "Science informed",
+        "heading_line_2": "performance",
+        "text": "Clear labels and straightforward formulas, built to back up the work you put in at the gym."
+      }
+    },
+    "approach": {
+      "type": "image-text",
+      "settings": {
+        "image_alt": "VYTRIX Whey Protein tubs stacked together",
+        "eyebrow": "Our approach",
+        "heading": "Nutrition you can\nactually read",
+        "text": "We believe a supplement should earn your trust before it earns a place in your routine. That starts with labels that explain what is inside and why.\nEach VYTRIX product is built around a clear purpose, with a formula kept simple on purpose.\nTODO: Add verified research references, ingredient sources and testing details here before launch."
+      }
+    },
+    "pillars": {
+      "type": "values",
+      "blocks": {
+        "p-1": { "type": "value", "settings": { "icon": "doc", "text": "Transparent\nlabeling" } },
+        "p-2": { "type": "value", "settings": { "icon": "flask", "text": "Straightforward\nformulas" } },
+        "p-3": { "type": "value", "settings": { "icon": "shield", "text": "Quality\nfirst" } },
+        "p-4": { "type": "value", "settings": { "icon": "dumbbell", "text": "Built for\nathletes" } }
+      },
+      "block_order": ["p-1", "p-2", "p-3", "p-4"],
+      "settings": {}
+    },
+    "cta": {
+      "type": "feature-banner",
+      "settings": {
+        "image_focus": "science",
+        "heading": "See it in\nthe range",
+        "text": "Explore the VYTRIX products and read the details on each product page.",
+        "button_label": "Shop all products",
+        "button_link": "shopify://collections/all"
+      }
+    }
+  },
+  "order": ["hero", "approach", "pillars", "cta"]
+}

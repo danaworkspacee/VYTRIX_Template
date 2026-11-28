@@ -1,0 +1,89 @@
+<section class="full-width grid grid-cols-section border-b border-vx-white/12 bg-vx-black">
+  <div class="col-[2] py-mission-y">
+    <h1 class="font-display text-section-lg font-extrabold uppercase tracking-heading">Your Cart</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="mt-8 grid justify-items-start gap-4">
+        <p class="text-vx-white/78">Your cart is empty.</p>
+        {% render 'button', url: routes.all_products_collection_url, label: 'Shop all products', icon: 'arrow-right' %}
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="mt-8 grid gap-10 mid:grid-cols-[1fr_22rem]">
+        <ul class="border-t border-vx-white/12">
+          {%- for item in cart.items -%}
+            <li class="flex gap-4 border-b border-vx-white/12 py-5">
+              <a
+                href="{{ item.url }}"
+                class="block size-24 flex-none overflow-hidden rounded-md border border-vx-white/12 bg-vx-char"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                {%- if item.image -%}
+                  {{
+                    item.image
+                    | image_url: width: 200
+                    | image_tag: class: 'size-full object-cover', widths: '100, 200', sizes: '96px', loading: 'lazy', alt: ''
+                  }}
+                {%- endif -%}
+              </a>
+              <div class="grid min-w-0 flex-1 content-start gap-1.5">
+                <a
+                  href="{{ item.url }}"
+                  class="font-semibold text-vx-white transition-colors duration-300 ease-vx hover:text-vx-lime focus-visible:text-vx-lime"
+                >
+                  {{- item.product.title | escape -}}
+                </a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="text-sm text-vx-white/78">{{ item.variant.title | escape }}</p>
+                {%- endunless -%}
+                <p class="text-sm text-vx-white/78">{{ item.final_price | money }}</p>
+                <div class="mt-1 flex flex-wrap items-center gap-4">
+                  <label for="Quantity-{{ item.index }}" class="sr-only">Quantity of {{ item.product.title | escape }}</label>
+                  <input
+                    id="Quantity-{{ item.index }}"
+                    type="number"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    inputmode="numeric"
+                    class="h-10 w-20 rounded-md border border-vx-white/12 bg-vx-char px-3 text-center font-semibold text-vx-white focus-visible:border-vx-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vx-lime"
+                  >
+                  <a
+                    href="{{ item.url_to_remove }}"
+                    class="text-sm text-vx-muted underline underline-offset-2 transition-colors duration-300 ease-vx hover:text-vx-lime focus-visible:text-vx-lime"
+                    aria-label="Remove {{ item.product.title | escape }} from cart"
+                  >
+                    Remove
+                  </a>
+                </div>
+              </div>
+              <div class="grid content-start justify-items-end">
+                {%- if item.original_line_price != item.final_line_price -%}
+                  <s class="text-sm text-vx-muted">{{ item.original_line_price | money }}</s>
+                {%- endif -%}
+                <span class="font-bold">{{ item.final_line_price | money }}</span>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="grid h-fit content-start gap-4 rounded-lg border border-vx-white/12 bg-vx-char p-6">
+          <div class="flex items-center justify-between gap-4 font-bold">
+            <span>Subtotal ({{ cart.item_count }}):</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <p class="text-sm text-vx-muted">Taxes and shipping are calculated at checkout.</p>
+          {% render 'button', as: 'button', label: 'Proceed to checkout', icon: 'arrow-right', block: true, attributes: 'name="checkout"' %}
+          {% render 'button', as: 'button', label: 'Update cart', variant: 'ghost', block: true, attributes: 'name="update"' %}
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "settings": []
+}
+{% endschema %}

@@ -18,6 +18,7 @@
         "shop_label": "Shop",
         "shop_menu": "shops",
         "menu": "main-menu",
+        "customer_account_menu": "customer-account-main-menu",
         "search_suggestions": "Protein, Creatine, Pre-workout, Chocolate",
         "drawer_note": "Simulated Client Project"
       }

@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "fallback_image": "gym",
+        "image_alt": "Athlete training in a dark gym",
+        "eyebrow": "Policies",
+        "heading_line_1": "Shipping",
+        "heading_line_2": "Shipping information",
+        "text": "Details on how and when VYTRIX orders ship."
+      }
+    },
+    "policy": {
+      "type": "policy",
+      "blocks": {
+        "t-1": {
+          "type": "topic",
+          "settings": {
+            "heading": "Processing time",
+            "text": "<p>TODO: Add the approved order processing times before launch.</p>"
+          }
+        },
+        "t-2": {
+          "type": "topic",
+          "settings": {
+            "heading": "Shipping methods and rates",
+            "text": "<p>TODO: Add the approved shipping methods and rates. Final options and rates are shown at checkout before launch.</p>"
+          }
+        },
+        "t-3": {
+          "type": "topic",
+          "settings": {
+            "heading": "Delivery times",
+            "text": "<p>TODO: Add the approved delivery estimates before launch.</p>"
+          }
+        },
+        "t-4": {
+          "type": "topic",
+          "settings": {
+            "heading": "International shipping",
+            "text": "<p>TODO: Add the approved shipping regions before launch.</p>"
+          }
+        },
+        "t-5": {
+          "type": "topic",
+          "settings": {
+            "heading": "Order tracking",
+            "text": "<p>TODO: Add the approved tracking details before launch.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "t-1",
+        "t-2",
+        "t-3",
+        "t-4",
+        "t-5"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "policy"
+  ]
+}

@@ -148,6 +148,7 @@ export default {
         banner: '32.5rem',
         phero: '40rem',
         faq: '60rem',
+        drawer: '26.25rem',
         'banner-lg': '35rem',
       },
       maxHeight: {

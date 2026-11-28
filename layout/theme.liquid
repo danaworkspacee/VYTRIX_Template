@@ -27,7 +27,7 @@
     {{ content_for_header }}
   </head>
 
-  <body>
+  <body class="template-{{ request.page_type | handleize }}">
     <a
       href="#MainContent"
       class="absolute -left-[999px] top-2 z-200 bg-vx-lime px-3.5 py-2 font-semibold text-vx-black focus:left-2"
@@ -43,7 +43,10 @@
 
     {% sections 'footer-group' %}
 
+    {% section 'cart-drawer' %}
+
     <script src="{{ 'header.js' | asset_url }}" defer></script>
+    <script src="{{ 'cart.js' | asset_url }}" defer></script>
     <script src="{{ 'reveal.js' | asset_url }}" defer></script>
   </body>
 </html>

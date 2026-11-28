@@ -1,0 +1,59 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "fallback_image": "gym",
+        "image_alt": "Athlete training in a dark gym",
+        "eyebrow": "Policies",
+        "heading_line_1": "Returns and",
+        "heading_line_2": "refunds",
+        "text": "How returns and refunds work for VYTRIX orders."
+      }
+    },
+    "policy": {
+      "type": "policy",
+      "blocks": {
+        "t-1": {
+          "type": "topic",
+          "settings": {
+            "heading": "Eligibility",
+            "text": "<p>TODO: Add the approved return eligibility terms before launch.</p>"
+          }
+        },
+        "t-2": {
+          "type": "topic",
+          "settings": {
+            "heading": "How to start a return",
+            "text": "<p>TODO: Add the approved return instructions before launch.</p>"
+          }
+        },
+        "t-3": {
+          "type": "topic",
+          "settings": {
+            "heading": "Refunds",
+            "text": "<p>TODO: Add the approved refund terms before launch.</p>"
+          }
+        },
+        "t-4": {
+          "type": "topic",
+          "settings": {
+            "heading": "Damaged or incorrect items",
+            "text": "<p>TODO: Add the approved terms for damaged or incorrect items before launch.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "t-1",
+        "t-2",
+        "t-3",
+        "t-4"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "policy"
+  ]
+}

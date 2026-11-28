@@ -1,0 +1,75 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "fallback_image": "gym",
+        "image_alt": "Athlete training in a dark gym",
+        "eyebrow": "Policies",
+        "heading_line_1": "Privacy",
+        "heading_line_2": "policy",
+        "text": "How VYTRIX handles your personal information."
+      }
+    },
+    "policy": {
+      "type": "policy",
+      "blocks": {
+        "t-1": {
+          "type": "topic",
+          "settings": {
+            "heading": "Information we collect",
+            "text": "<p>TODO: Add the approved list of collected information before launch.</p>"
+          }
+        },
+        "t-2": {
+          "type": "topic",
+          "settings": {
+            "heading": "How we use your information",
+            "text": "<p>TODO: Add the approved description of how information is used before launch.</p>"
+          }
+        },
+        "t-3": {
+          "type": "topic",
+          "settings": {
+            "heading": "Sharing your information",
+            "text": "<p>TODO: Add the approved description of who information is shared with before launch.</p>"
+          }
+        },
+        "t-4": {
+          "type": "topic",
+          "settings": {
+            "heading": "Cookies",
+            "text": "<p>TODO: Add the approved cookie details before launch.</p>"
+          }
+        },
+        "t-5": {
+          "type": "topic",
+          "settings": {
+            "heading": "Your rights",
+            "text": "<p>TODO: Add the approved description of customer rights before launch.</p>"
+          }
+        },
+        "t-6": {
+          "type": "topic",
+          "settings": {
+            "heading": "Contact us",
+            "text": "<p>TODO: Add the approved privacy contact details before launch.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "t-1",
+        "t-2",
+        "t-3",
+        "t-4",
+        "t-5",
+        "t-6"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "policy"
+  ]
+}

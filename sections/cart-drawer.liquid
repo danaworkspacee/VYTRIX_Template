@@ -1,0 +1,183 @@
+{%- liquid
+  assign threshold = section.settings.free_shipping_threshold | times: 100
+  assign show_progress = false
+  if threshold > 0 and cart.item_count > 0
+    assign show_progress = true
+    assign remaining = threshold | minus: cart.total_price
+    assign progress = cart.total_price | times: 100 | divided_by: threshold
+    if progress > 100
+      assign progress = 100
+    endif
+  endif
+-%}
+
+<div
+  class="group/cart pointer-events-none invisible fixed inset-0 z-200 opacity-0 transition-[opacity,visibility] duration-350 ease-vx data-[open]:pointer-events-auto data-[open]:visible data-[open]:opacity-100"
+  data-cart-drawer
+>
+  <button
+    type="button"
+    class="absolute inset-0 size-full cursor-default bg-vx-black/70"
+    tabindex="-1"
+    aria-label="Close cart"
+    data-cart-close
+  ></button>
+
+  <aside
+    class="absolute inset-y-0 right-0 flex w-full max-w-drawer translate-x-full flex-col border-l border-vx-white/12 bg-vx-black transition-transform duration-400 ease-out-expo group-data-[open]/cart:translate-x-0"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="CartDrawerTitle"
+    tabindex="-1"
+    data-cart-panel
+  >
+    <div class="flex items-center justify-between gap-4 px-6 py-5">
+      <h2 id="CartDrawerTitle" class="font-display text-xl font-bold tracking-soft">Your Cart</h2>
+      <button
+        type="button"
+        class="flex size-10 items-center justify-center rounded-md text-xl text-vx-white transition-colors duration-300 ease-vx hover:text-vx-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vx-lime"
+        aria-label="Close cart"
+        data-cart-close
+        data-cart-initial-focus
+      >
+        {% render 'icon', name: 'x' %}
+      </button>
+    </div>
+
+    <div class="flex min-h-0 flex-1 flex-col" data-cart-drawer-body>
+      {%- if cart.item_count == 0 -%}
+        <div class="grid content-start justify-items-start gap-4 border-t border-vx-white/12 px-6 py-8">
+          <p class="text-vx-white/78">Your cart is empty.</p>
+          {% render 'button', url: routes.all_products_collection_url, label: 'Shop all products', icon: 'arrow-right' %}
+        </div>
+      {%- else -%}
+        <ul class="min-h-0 flex-1 overflow-y-auto border-t border-vx-white/12 px-6">
+          {%- for item in cart.items -%}
+            <li class="flex gap-4 border-b border-vx-white/12 py-5 last:border-b-0">
+              <a
+                href="{{ item.url }}"
+                class="block size-24 flex-none overflow-hidden rounded-md border border-vx-white/12 bg-vx-char"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                {%- if item.image -%}
+                  {{
+                    item.image
+                    | image_url: width: 200
+                    | image_tag: class: 'size-full object-cover', widths: '100, 200', sizes: '96px', loading: 'lazy', alt: ''
+                  }}
+                {%- endif -%}
+              </a>
+              <div class="grid min-w-0 flex-1 content-start gap-1.5">
+                <div class="flex items-start justify-between gap-3">
+                  <a
+                    href="{{ item.url }}"
+                    class="font-semibold text-vx-white transition-colors duration-300 ease-vx hover:text-vx-lime focus-visible:text-vx-lime"
+                  >
+                    {{- item.product.title | escape -}}
+                  </a>
+                </div>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="text-sm text-vx-white/78">{{ item.variant.title | escape }}</p>
+                {%- endunless -%}
+                <div class="mt-1 flex items-center justify-between gap-3">
+                  <div class="flex items-center rounded-md border border-vx-white/12 bg-vx-char">
+                    <button
+                      type="button"
+                      class="flex size-9 items-center justify-center text-base text-vx-white transition-colors duration-300 ease-vx hover:text-vx-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-vx-lime"
+                      aria-label="Decrease quantity of {{ item.product.title | escape }}"
+                      data-cart-qty
+                      data-line="{{ forloop.index }}"
+                      data-quantity="{{ item.quantity | minus: 1 }}"
+                    >
+                      {% render 'icon', name: 'minus' %}
+                    </button>
+                    <span class="min-w-8 text-center text-sm font-semibold" aria-label="Quantity">{{ item.quantity }}</span>
+                    <button
+                      type="button"
+                      class="flex size-9 items-center justify-center text-base text-vx-white transition-colors duration-300 ease-vx hover:text-vx-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-vx-lime"
+                      aria-label="Increase quantity of {{ item.product.title | escape }}"
+                      data-cart-qty
+                      data-line="{{ forloop.index }}"
+                      data-quantity="{{ item.quantity | plus: 1 }}"
+                    >
+                      {% render 'icon', name: 'plus' %}
+                    </button>
+                  </div>
+                  <div class="grid justify-items-end">
+                    {%- if item.original_line_price != item.final_line_price -%}
+                      <s class="text-sm text-vx-muted">{{ item.original_line_price | money }}</s>
+                    {%- endif -%}
+                    <span class="font-bold">{{ item.final_line_price | money }}</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="justify-self-start text-sm text-vx-muted underline underline-offset-2 transition-colors duration-300 ease-vx hover:text-vx-lime focus-visible:text-vx-lime"
+                  aria-label="Remove {{ item.product.title | escape }} from cart"
+                  data-cart-qty
+                  data-line="{{ forloop.index }}"
+                  data-quantity="0"
+                >
+                  Remove
+                </button>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="grid gap-4 border-t border-vx-white/12 px-6 py-5">
+          <div class="flex items-center justify-between gap-4 font-bold">
+            <span>Subtotal ({{ cart.item_count }}):</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+
+          {%- if show_progress -%}
+            <div class="grid gap-2">
+              <p class="text-sm font-semibold">
+                {%- if remaining > 0 -%}
+                  You are {{ remaining | money }} away from free shipping.
+                {%- else -%}
+                  You have unlocked free shipping.
+                {%- endif -%}
+              </p>
+              <div class="h-1.5 overflow-hidden rounded-full bg-vx-white/12">
+                <div class="h-full rounded-full bg-vx-lime transition-[width] duration-400 ease-out-expo" style="width: {{ progress }}%"></div>
+              </div>
+            </div>
+          {%- endif -%}
+
+          <p class="text-sm text-vx-muted">Taxes and shipping are calculated at checkout.</p>
+
+          <form action="{{ routes.cart_url }}" method="post" class="grid gap-3">
+            {% render 'button',
+              as: 'button',
+              label: 'Proceed to checkout',
+              icon: 'arrow-right',
+              block: true,
+              attributes: 'name="checkout"'
+            %}
+            {% render 'button', url: routes.cart_url, label: 'View cart', variant: 'ghost', block: true %}
+          </form>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <p class="sr-only" role="status" aria-live="polite" data-cart-status></p>
+  </aside>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cart_drawer.name",
+  "settings": [
+    {
+      "type": "number",
+      "id": "free_shipping_threshold",
+      "label": "t:labels.free_shipping_threshold",
+      "info": "t:labels.free_shipping_threshold_info",
+      "default": 0
+    }
+  ]
+}
+{% endschema %}

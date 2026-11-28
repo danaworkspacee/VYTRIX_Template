@@ -1,69 +1,86 @@
 {%- liquid
-  assign support_email = shop.email
+  assign support_email = section.settings.support_email
   assign support_phone = shop.phone
+  assign address = shop.address
+  assign has_address = false
+  if address.address1 != blank or address.city != blank
+    assign has_address = true
+  endif
   assign has_details = false
-  if support_email != blank or support_phone != blank or section.settings.support_note != blank
+  if support_email != blank or support_phone != blank or has_address or section.settings.support_note != blank
     assign has_details = true
   endif
-  assign input_class = 'w-full rounded-md border border-vx-white/12 bg-vx-black px-4 py-3.5 text-vx-white transition-colors duration-300 ease-vx placeholder:text-vx-muted hover:border-vx-white/25 focus-visible:border-vx-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vx-lime'
-  assign label_class = 'text-trust font-semibold uppercase tracking-trust text-vx-white/85'
+  assign input_class = 'w-full rounded-md border border-vx-white/12 bg-vx-char px-4 py-3.5 text-sm font-semibold text-vx-white transition-colors duration-300 ease-vx placeholder:text-vx-white/85 hover:border-vx-white/25 focus-visible:border-vx-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vx-lime'
+  assign icon_class = 'flex-none text-icon-lg text-vx-lime'
 -%}
 
 <section class="full-width grid grid-cols-section border-b border-vx-white/12 bg-vx-black">
-  <div class="col-[2] grid gap-10 py-mission-y mid:grid-cols-2 mid:gap-14">
-    <div class="grid content-start gap-4.5" data-reveal>
-      {%- if section.settings.heading != blank -%}
-        <h2 class="font-display text-section-lg font-extrabold uppercase tracking-heading">
-          {{- section.settings.heading | escape | newline_to_br -}}
-        </h2>
-      {%- endif -%}
-      {%- if section.settings.text != blank -%}
-        <p class="max-w-ch40 text-vx-white/78">{{ section.settings.text }}</p>
-      {%- endif -%}
-
+  <div class="col-[2] grid gap-12 py-mission-y mid:grid-cols-2 mid:gap-0">
+    <div class="grid content-start gap-7 mid:border-r mid:border-vx-white/12 mid:pr-14" data-reveal>
       {%- if has_details -%}
-        <ul class="mt-2 grid gap-3">
-          {%- if support_email != blank -%}
-            <li class="flex items-center gap-3.5 rounded-lg border border-vx-white/12 bg-vx-char px-5.5 py-4">
-              <span class="flex-none text-icon-md text-vx-lime">{% render 'icon', name: 'chat' %}</span>
-              <span class="grid gap-0.5">
-                <span class="{{ label_class }}">Email</span>
+        {%- if support_email != blank -%}
+          <div class="flex items-start gap-4">
+            <span class="{{ icon_class }}">{% render 'icon', name: 'mail' %}</span>
+            <div class="grid gap-1">
+              <h2 class="font-semibold text-vx-white">Email</h2>
+              <a
+                href="mailto:{{ support_email }}"
+                class="break-all text-vx-white/78 transition-colors duration-300 ease-vx hover:text-vx-lime focus-visible:text-vx-lime"
+              >
+                {{- support_email -}}
+              </a>
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if support_phone != blank or section.settings.support_note != blank -%}
+          <div class="flex items-start gap-4">
+            <span class="{{ icon_class }}">{% render 'icon', name: 'phone' %}</span>
+            <div class="grid gap-1">
+              <h2 class="font-semibold text-vx-white">Phone</h2>
+              {%- if support_phone != blank -%}
                 <a
-                  href="mailto:{{ support_email }}"
-                  class="break-all text-vx-white transition-colors duration-300 ease-vx hover:text-vx-lime focus-visible:text-vx-lime"
+                  href="tel:{{ support_phone | remove: ' ' }}"
+                  class="text-vx-white/78 transition-colors duration-300 ease-vx hover:text-vx-lime focus-visible:text-vx-lime"
                 >
-                  {{- support_email -}}
+                  {{- support_phone -}}
                 </a>
-              </span>
-            </li>
-          {%- endif -%}
-          {%- if support_phone != blank -%}
-            <li class="flex items-center gap-3.5 rounded-lg border border-vx-white/12 bg-vx-char px-5.5 py-4">
-              <span class="flex-none text-icon-md text-vx-lime">{% render 'icon', name: 'zap' %}</span>
-              <span class="grid gap-0.5">
-                <span class="{{ label_class }}">Phone</span>
-                <span class="text-vx-white">{{ support_phone }}</span>
-              </span>
-            </li>
-          {%- endif -%}
-          {%- if section.settings.support_note != blank -%}
-            <li class="flex items-center gap-3.5 rounded-lg border border-vx-white/12 bg-vx-char px-5.5 py-4">
-              <span class="flex-none text-icon-md text-vx-lime">{% render 'icon', name: 'doc' %}</span>
-              <span class="grid gap-0.5">
-                <span class="{{ label_class }}">Support hours</span>
-                <span class="text-vx-white">{{ section.settings.support_note | escape }}</span>
-              </span>
-            </li>
-          {%- endif -%}
-        </ul>
+              {%- endif -%}
+              {%- if section.settings.support_note != blank -%}
+                <p class="text-vx-white/78">{{ section.settings.support_note | escape }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if has_address -%}
+          <div class="flex items-start gap-4">
+            <span class="{{ icon_class }}">{% render 'icon', name: 'map-pin' %}</span>
+            <div class="grid gap-1">
+              <h2 class="font-semibold text-vx-white">Address</h2>
+              <address class="not-italic text-vx-white/78">
+                {%- if address.address1 != blank -%}{{ address.address1 | escape }}<br>{%- endif -%}
+                {%- if address.address2 != blank -%}{{ address.address2 | escape }}<br>{%- endif -%}
+                {{ address.city | escape }}{% if address.province_code != blank %}, {{ address.province_code }}{% endif %}
+                {{ address.zip | escape }}
+                {%- if address.country != blank -%}<br>{{ address.country | escape }}{%- endif -%}
+              </address>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        {%- comment -%} TODO: add verified support email, phone and address in Settings > Store details. {%- endcomment -%}
+        <p class="text-vx-white/78">Use the form to send us a message and we will get back to you.</p>
       {%- endif -%}
     </div>
 
-    <div class="rounded-lg border border-vx-white/12 bg-vx-char p-6 mid:p-8" data-reveal>
-      {%- form 'contact', id: 'ContactForm', class: 'grid gap-5' -%}
+    <div class="grid content-start gap-5 mid:pl-14" data-reveal>
+      {%- if section.settings.heading != blank -%}
+        <h2 class="font-display text-xl font-bold tracking-soft">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- form 'contact', id: 'ContactForm', class: 'grid gap-4' -%}
         {%- if form.posted_successfully? -%}
           <p
-            class="rounded-md border border-vx-lime/40 bg-vx-black px-4 py-3.5 font-semibold text-vx-lime"
+            class="rounded-md border border-vx-lime/40 bg-vx-char px-4 py-3.5 font-semibold text-vx-lime"
             role="status"
             tabindex="-1"
             autofocus
@@ -74,7 +91,7 @@
 
         {%- if form.errors -%}
           <div
-            class="rounded-md border border-vx-white/25 bg-vx-black px-4 py-3.5 text-vx-white"
+            class="rounded-md border border-vx-white/25 bg-vx-char px-4 py-3.5 text-vx-white"
             role="alert"
             tabindex="-1"
             autofocus
@@ -96,62 +113,48 @@
           </div>
         {%- endif -%}
 
-        <div class="grid gap-5 sm:grid-cols-2">
-          <div class="grid gap-2">
-            <label for="ContactForm-name" class="{{ label_class }}">Name</label>
-            <input
-              id="ContactForm-name"
-              type="text"
-              name="contact[name]"
-              class="{{ input_class }}"
-              autocomplete="name"
-              value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"
-              required
-            >
-          </div>
-          <div class="grid gap-2">
-            <label for="ContactForm-email" class="{{ label_class }}">Email</label>
-            <input
-              id="ContactForm-email"
-              type="email"
-              name="contact[email]"
-              class="{{ input_class }}"
-              autocomplete="email"
-              value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"
-              required
-              {% if form.errors contains 'email' %}
-                aria-invalid="true"
-              {% endif %}
-            >
-          </div>
-        </div>
-
-        <div class="grid gap-2">
-          <label for="ContactForm-phone" class="{{ label_class }}">Phone (optional)</label>
+        <div>
+          <label for="ContactForm-name" class="sr-only">Name</label>
           <input
-            id="ContactForm-phone"
-            type="tel"
-            name="contact[phone]"
+            id="ContactForm-name"
+            type="text"
+            name="contact[name]"
             class="{{ input_class }}"
-            autocomplete="tel"
-            value="{{ form.phone | escape }}"
+            placeholder="Name"
+            autocomplete="name"
+            value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"
+            required
           >
         </div>
-
-        <div class="grid gap-2">
-          <label for="ContactForm-body" class="{{ label_class }}">Message</label>
+        <div>
+          <label for="ContactForm-email" class="sr-only">Email</label>
+          <input
+            id="ContactForm-email"
+            type="email"
+            name="contact[email]"
+            class="{{ input_class }}"
+            placeholder="Email"
+            autocomplete="email"
+            value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"
+            required
+            {% if form.errors contains 'email' %}
+              aria-invalid="true"
+            {% endif %}
+          >
+        </div>
+        <div>
+          <label for="ContactForm-body" class="sr-only">Message</label>
           <textarea
             id="ContactForm-body"
             name="contact[body]"
-            rows="6"
+            rows="5"
             class="{{ input_class }} resize-y"
+            placeholder="Message"
             required
           >{{ form.body }}</textarea>
         </div>
 
-        <div>
-          {% render 'button', as: 'button', label: 'Send message', icon: 'arrow-right' %}
-        </div>
+        {% render 'button', as: 'button', label: 'Send message', block: true %}
       {%- endform -%}
     </div>
   </div>
@@ -161,13 +164,8 @@
 {
   "name": "t:sections.contact.name",
   "settings": [
-    { "type": "textarea", "id": "heading", "label": "t:labels.heading", "default": "Send us\na message" },
-    {
-      "type": "textarea",
-      "id": "text",
-      "label": "t:labels.text",
-      "default": "Questions about an order or a product? Fill in the form and our team will get back to you."
-    },
+    { "type": "text", "id": "heading", "label": "t:labels.heading", "default": "Send us a message" },
+    { "type": "text", "id": "support_email", "label": "t:labels.support_email", "info": "t:labels.support_email_info" },
     { "type": "text", "id": "support_note", "label": "t:labels.support_note", "info": "t:labels.support_note_info" }
   ],
   "presets": [{ "name": "t:sections.contact.name" }]

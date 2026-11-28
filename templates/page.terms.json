@@ -1,0 +1,75 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "fallback_image": "gym",
+        "image_alt": "Athlete training in a dark gym",
+        "eyebrow": "Policies",
+        "heading_line_1": "Terms of",
+        "heading_line_2": "service",
+        "text": "The terms that apply when you use the VYTRIX store."
+      }
+    },
+    "policy": {
+      "type": "policy",
+      "blocks": {
+        "t-1": {
+          "type": "topic",
+          "settings": {
+            "heading": "Use of the site",
+            "text": "<p>TODO: Add the approved site usage terms before launch.</p>"
+          }
+        },
+        "t-2": {
+          "type": "topic",
+          "settings": {
+            "heading": "Orders and payment",
+            "text": "<p>TODO: Add the approved order and payment terms before launch.</p>"
+          }
+        },
+        "t-3": {
+          "type": "topic",
+          "settings": {
+            "heading": "Product information",
+            "text": "<p>TODO: Add the approved product information and health disclaimers before launch.</p>"
+          }
+        },
+        "t-4": {
+          "type": "topic",
+          "settings": {
+            "heading": "Intellectual property",
+            "text": "<p>TODO: Add the approved intellectual property terms before launch.</p>"
+          }
+        },
+        "t-5": {
+          "type": "topic",
+          "settings": {
+            "heading": "Limitation of liability",
+            "text": "<p>TODO: Add the approved liability terms before launch.</p>"
+          }
+        },
+        "t-6": {
+          "type": "topic",
+          "settings": {
+            "heading": "Changes to these terms",
+            "text": "<p>TODO: Add the approved terms update process before launch.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "t-1",
+        "t-2",
+        "t-3",
+        "t-4",
+        "t-5",
+        "t-6"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "policy"
+  ]
+}
