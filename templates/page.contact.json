@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "fallback_image": "gym",
+        "image_alt": "Athlete training in a dark gym",
+        "eyebrow": "",
+        "heading_line_1": "Contact",
+        "heading_line_2": "us",
+        "text": "Have a question? Reach out and we will help you find the right answer."
+      }
+    },
+    "contact": {
+      "type": "contact",
+      "settings": {
+        "heading": "Send us\na message",
+        "text": "Questions about an order or a product? Fill in the form and our team will get back to you."
+      }
+    }
+  },
+  "order": ["hero", "contact"]
+}
