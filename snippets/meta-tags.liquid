@@ -85,12 +85,23 @@
   content="{{ og_description | escape }}"
 >
 
-<title>
-  {{ page_title }}
-  {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-  {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
-</title>
+{%- liquid
+  assign document_title = page_title | strip
+  if request.page_type == 'password' or document_title == blank
+    assign document_title = shop.name
+  endif
+  if current_tags
+    assign tags_label = current_tags | join: ', '
+    assign document_title = document_title | append: ' | tagged ' | append: tags_label
+  endif
+  if current_page != 1
+    assign document_title = document_title | append: ' | Page ' | append: current_page
+  endif
+  unless document_title contains shop.name
+    assign document_title = document_title | append: ' | ' | append: shop.name
+  endunless
+-%}
+<title>{{ document_title | escape }}</title>
 
 <link
   rel="canonical"
