@@ -1,0 +1,32 @@
+{% doc %}
+  Renders one category link in the header mega menu (thumbnail, title and product count).
+  Hovering or focusing the link switches the product panel with the same `index`.
+
+  @param {string} title - Link text
+  @param {string} url - Destination URL
+  @param {number} index - Panel index this link controls (0 = all products)
+  @param {number} [count] - Number of products, shown on the right
+  @param {image} [image] - Thumbnail image
+  @param {boolean} [active] - Whether the link starts as the selected one
+
+  @example
+  {% render 'header-mega-link', title: link.title, url: link.url, index: forloop.index, count: link.object.products_count %}
+{% enddoc %}
+
+<a
+  href="{{ url }}"
+  class="flex items-center gap-3.5 border-b border-vx-white/12 py-2.5 font-display text-mega font-bold uppercase tracking-mega text-vx-white/75 transition-color-pad duration-300 ease-vx hover:pl-2.5 hover:text-vx-lime is-on:pl-2.5 is-on:text-vx-lime{% if active %} is-on{% endif %}"
+  data-mega-link="{{ index }}"
+>
+  {%- if image -%}
+    {{
+      image
+      | image_url: width: 80, height: 80, crop: 'center'
+      | image_tag: class: 'size-10 flex-none rounded-lg bg-vx-char object-cover', width: 40, height: 40, alt: '', loading: 'lazy'
+    }}
+  {%- endif -%}
+  <span>{{ title }}</span>
+  {%- if count != blank -%}
+    <small class="ml-auto font-body text-fine font-medium tracking-normal text-vx-muted">{{ count }}</small>
+  {%- endif -%}
+</a>

@@ -1,0 +1,33 @@
+{%- comment -%}
+  Rendered through the Section Rendering API by assets/header.js
+  (/search/suggest?section_id=predictive-search). Not added to any template.
+{%- endcomment -%}
+
+<div data-predictive-results>
+  {%- if predictive_search.performed -%}
+    {%- assign results = predictive_search.resources.products -%}
+    {%- for product in results limit: 5 -%}
+      <a
+        href="{{ product.url }}"
+        class="grid grid-cols-sres items-center gap-4 p-2.5 transition-colors hover:bg-vx-char"
+      >
+        {%- if product.featured_image -%}
+          {{
+            product.featured_image
+            | image_url: width: 112, height: 112, crop: 'center'
+            | image_tag: class: 'size-14 bg-vx-char object-cover', width: 56, height: 56, alt: '', loading: 'lazy'
+          }}
+        {%- else -%}
+          <span class="size-14 bg-vx-char"></span>
+        {%- endif -%}
+        <div>
+          <b class="block text-body font-semibold leading-auto">{{ product.title | escape }}</b>
+          <span class="text-meta text-vx-muted">{{ product.type }}</span>
+        </div>
+        <em class="text-ui font-bold not-italic leading-auto">{{ product.price | money }}</em>
+      </a>
+    {%- else -%}
+      <p class="p-2.5 text-vx-muted">{{ 'header.no_results' | t: terms: predictive_search.terms }}</p>
+    {%- endfor -%}
+  {%- endif -%}
+</div>

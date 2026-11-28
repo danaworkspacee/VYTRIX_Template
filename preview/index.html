@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYTRIX Nutrition — Preview</title>
+<meta name="description" content="HTML preview of the VYTRIX Nutrition storefront. Simulated client project.">
+<meta name="theme-color" content="#050809">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<button class="skip" data-act="skip">Skip to content</button>
+
+<header class="hdr" id="hdr">
+  <div class="hdr__bar">
+    <div class="wrap hdr__inner">
+      <button class="icon-btn hdr__burger" data-act="open-menu" aria-label="Open menu" aria-controls="drawer"><span data-ico="menu"></span></button>
+      <a class="logo hdr__logo" href="#/" aria-label="VYTRIX Nutrition home">VYTRIX</a>
+      <nav class="nav" aria-label="Primary">
+        <div class="nav__item" id="navShop">
+          <a class="nav__link" href="#/shop" aria-haspopup="true" aria-expanded="false" id="shopTrigger">Shop <span class="nav__chev" data-ico="chevron-down"></span></a>
+        </div>
+        <a class="nav__link" href="#/about">About</a>
+        <a class="nav__link" href="#/faq">FAQ</a>
+        <a class="nav__link" href="#/contact">Contact</a>
+      </nav>
+      <div class="hdr__actions">
+        <button class="icon-btn" data-act="open-search" aria-label="Search" aria-controls="searchPanel"><span data-ico="search"></span></button>
+        <button class="icon-btn hdr__account" data-act="account" aria-label="Account"><span data-ico="user"></span></button>
+        <button class="icon-btn hdr__cart" data-act="open-cart" aria-label="Open cart"><span data-ico="bag"></span><span class="badge" id="cartBadge" hidden>0</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega" id="mega" aria-hidden="true">
+    <div class="wrap mega__inner">
+      <ul class="mega__links" id="megaLinks"></ul>
+      <div class="mega__cards" id="megaCards"></div>
+    </div>
+  </div>
+
+  <div class="searchp" id="searchPanel" aria-hidden="true">
+    <div class="wrap searchp__inner">
+      <form class="searchp__form" data-form="search" role="search">
+        <span data-ico="search"></span>
+        <input id="searchInput" type="search" placeholder="Search products" autocomplete="off" aria-label="Search products">
+        <button type="button" class="icon-btn" data-act="close-search" aria-label="Close search"><span data-ico="x"></span></button>
+      </form>
+      <div class="searchp__chips" id="searchChips"></div>
+      <div class="searchp__results" id="searchResults" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim" data-act="close-all"></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu">
+  <div class="drawer__head">
+    <a class="logo" href="#/">VYTRIX</a>
+    <button class="icon-btn" data-act="close-all" aria-label="Close menu"><span data-ico="x"></span></button>
+  </div>
+  <nav class="drawer__nav" id="drawerNav"></nav>
+  <p class="drawer__note">Simulated Client Project</p>
+</aside>
+
+<aside class="cart" id="cartDrawer" aria-hidden="true" aria-label="Cart">
+  <div class="cart__head">
+    <h2>Your Cart</h2>
+    <button class="icon-btn" data-act="close-all" aria-label="Close cart"><span data-ico="x"></span></button>
+  </div>
+  <div class="cart__body" id="cartBody"></div>
+  <div class="cart__foot" id="cartFoot"></div>
+</aside>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="ftr" id="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <a class="logo" href="#/">VYTRIX</a>
+        <p>Protein, creatine and pre-workout for people who train for the love of it.</p>
+      </div>
+      <nav class="ftr__col" aria-label="Shop">
+        <h3>Shop</h3>
+        <a href="#/shop">All products</a><a href="#/shop?cat=Protein">Protein</a><a href="#/shop?cat=Performance">Performance</a><a href="#/shop?cat=Pre-workout">Pre-workout</a>
+      </nav>
+      <nav class="ftr__col" aria-label="Company">
+        <h3>Company</h3>
+        <a href="#/about">About</a><a href="#/science">Science</a><a href="#/faq">FAQ</a><a href="#/contact">Contact</a>
+      </nav>
+      <nav class="ftr__col" aria-label="Policies">
+        <h3>Policies</h3>
+        <a href="#/policy/shipping">Shipping</a><a href="#/policy/returns">Returns &amp; refunds</a><a href="#/policy/privacy">Privacy</a><a href="#/policy/terms">Terms</a>
+      </nav>
+    </div>
+    <div class="ftr__bottom">
+      <p>© <span id="year"></span> VYTRIX Nutrition. Simulated Client Project — fictional brand, for portfolio practice.</p>
+      <span class="ftr__pay"><span data-ico="lock"></span> Secure checkout by Shopify</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

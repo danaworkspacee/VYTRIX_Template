@@ -1,0 +1,47 @@
+<section class="full-width grid grid-cols-section border-b border-vx-white/12 bg-vx-black">
+  <div class="col-[2] mx-auto grid w-full max-w-faq gap-3 py-mission-y">
+    {%- for block in section.blocks -%}
+      {%- if block.settings.question != blank and block.settings.answer != blank -%}
+        <details
+          class="group/faq rounded-lg border border-vx-white/12 bg-vx-char transition-colors duration-300 ease-vx open:border-vx-lime/40 hover:border-vx-white/25"
+          data-reveal
+          style="--reveal-delay: {{ forloop.index0 | times: 0.06 }}s"
+          {{ block.shopify_attributes }}
+        >
+          <summary
+            class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-5.5 py-4 font-semibold text-vx-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vx-lime [&::-webkit-details-marker]:hidden"
+          >
+            <span>{{ block.settings.question | escape }}</span>
+            <span
+              class="flex-none text-icon-md text-vx-lime transition-transform duration-300 ease-vx group-[[open]]/faq:rotate-45"
+              aria-hidden="true"
+            >
+              {%- render 'icon', name: 'plus' -%}
+            </span>
+          </summary>
+          <div class="max-w-ch46 px-5.5 pb-5 text-vx-white/78">
+            {{ block.settings.answer }}
+          </div>
+        </details>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.faq.name",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.faq.item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "t:labels.question" },
+        { "type": "richtext", "id": "answer", "label": "t:labels.answer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:sections.faq.name" }]
+}
+{% endschema %}

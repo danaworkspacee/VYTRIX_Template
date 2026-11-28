@@ -1,0 +1,360 @@
+{%- liquid
+  assign selected = product.selected_or_first_available_variant
+  assign initial_media = selected.featured_media | default: product.featured_media
+  assign has_options = true
+  if product.has_only_default_variant
+    assign has_options = false
+  endif
+  assign multiple_media = false
+  if product.media.size > 1
+    assign multiple_media = true
+  endif
+
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value
+  assign ingredients = product.metafields.custom.ingredients
+  assign directions = product.metafields.custom.directions
+  assign max_quantity = section.settings.max_quantity
+  assign add_label = 'products.product.add_to_cart' | t
+  assign sold_out_label = 'products.product.sold_out' | t
+  assign added_label = 'products.product.added' | t
+  assign error_label = 'products.product.add_error' | t
+  assign qty_label = 'products.product.quantity' | t
+  assign decrease_label = 'products.product.decrease_quantity' | t
+  assign increase_label = 'products.product.increase_quantity' | t
+  assign buy_now_label = 'products.product.buy_now' | t
+
+  assign tab_keys = ''
+  if product.description != blank
+    assign tab_keys = tab_keys | append: 'description,'
+  endif
+  if ingredients != blank
+    assign tab_keys = tab_keys | append: 'ingredients,'
+  endif
+  if directions != blank
+    assign tab_keys = tab_keys | append: 'directions,'
+  endif
+  assign tabs = tab_keys | split: ','
+-%}
+
+<div class="full-width grid grid-cols-section" data-product-section data-max-quantity="{{ max_quantity }}">
+  <div class="col-[2]">
+    <nav
+      class="mb-1.5 flex flex-wrap gap-2 text-foot-fine text-vx-muted"
+      aria-label="{{ 'collection.breadcrumb' | t }}"
+    >
+      <a href="{{ routes.root_url }}" class="hover:text-vx-lime">{{ 'collection.home' | t }}</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ routes.all_products_collection_url }}" class="hover:text-vx-lime">{{ 'collection.shop' | t }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ product.title }}</span>
+    </nav>
+
+    <div class="grid gap-8 pb-section pt-6 mid:grid-cols-pdp mid:gap-14">
+      <div class="grid gap-3{% if multiple_media %} md:grid-cols-gallery md:items-start{% endif %}">
+        <div
+          class="group relative order-1 aspect-square overflow-hidden rounded-gallery border border-vx-white/12 bg-vx-char lg:can-hover:cursor-zoom-in{% if multiple_media %} md:order-2{% endif %}"
+          data-gallery-main
+        >
+          {%- if initial_media -%}
+            {{
+              initial_media
+              | image_url: width: 960
+              | image_tag:
+                class: 'absolute inset-0 size-full origin-zoom object-cover transition-gallery-img lg:can-hover:group-hover:scale-180',
+                alt: initial_media.alt,
+                widths: '480, 720, 960, 1440',
+                sizes: '(min-width: 900px) 52vw, 100vw',
+                loading: 'eager',
+                fetchpriority: 'high',
+                data-gallery-image: ''
+            }}
+          {%- endif -%}
+        </div>
+
+        {%- if multiple_media -%}
+          <div class="order-2 flex gap-2.5 md:order-1 md:flex-col">
+            {%- for media in product.media -%}
+              {%- if media.media_type == 'image' -%}
+                {%- liquid
+                  assign thumb_480 = media | image_url: width: 480
+                  assign thumb_960 = media | image_url: width: 960
+                  assign thumb_srcset = thumb_480 | append: ' 480w, ' | append: thumb_960 | append: ' 960w'
+                  assign thumb_current = false
+                  if media.id == initial_media.id
+                    assign thumb_current = true
+                  endif
+                -%}
+                <button
+                  type="button"
+                  class="size-17 flex-none overflow-hidden rounded-thumb border border-vx-white/12 bg-vx-char opacity-60 transition duration-250 hover:opacity-100 is-on:border-vx-lime is-on:opacity-100{% if thumb_current %} is-on{% endif %}"
+                  aria-label="{{ 'products.product.show_image' | t: number: forloop.index }}"
+                  aria-pressed="{{ thumb_current }}"
+                  data-gallery-thumb
+                  data-media-id="{{ media.id }}"
+                  data-src="{{ thumb_960 }}"
+                  data-srcset="{{ thumb_srcset }}"
+                  data-alt="{{ media.alt | escape }}"
+                >
+                  {{
+                    media
+                    | image_url: width: 136, height: 136, crop: 'center'
+                    | image_tag: class: 'size-full object-cover', alt: '', loading: 'lazy'
+                  }}
+                </button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="grid content-start gap-4.5">
+        {%- if product.type != blank -%}
+          <span class="text-eyebrow font-semibold uppercase tracking-eyebrow text-vx-lime">{{ product.type }}</span>
+        {%- endif -%}
+        <h1 class="font-display text-pdp-title font-bold">{{ product.title }}</h1>
+
+        {%- if rating != blank -%}
+          <p class="inline-flex items-center gap-2.5 text-meta text-vx-muted">
+            <span class="text-ui tracking-[0.12em] text-vx-lime" aria-hidden="true">
+              {%- assign filled = rating.rating | round -%}
+              {{- '★★★★★' | slice: 0, filled }}{{ '☆☆☆☆☆' | slice: filled, 5 -}}
+            </span>
+            <span>
+              {{- rating.rating | round: 1 -}}
+              {%- if rating_count != blank %} · {{ 'products.product.reviews_count' | t: count: rating_count }}{% endif -%}
+            </span>
+          </p>
+        {%- endif -%}
+
+        <div class="flex items-baseline gap-3 text-price font-bold">
+          <span data-price>{{ selected.price | money }}</span>
+          <small class="text-meta font-medium leading-auto text-vx-muted">{{ cart.currency.iso_code }}</small>
+        </div>
+
+        {%- form 'product', product, class: 'grid gap-4.5', novalidate: 'novalidate', data-product-form: '' -%}
+          <input type="hidden" name="id" value="{{ selected.id }}" data-variant-id>
+
+          {%- if has_options -%}
+            {%- for option in product.options_with_values -%}
+              <fieldset class="m-0 grid gap-2.5 border-0 p-0">
+                <legend class="mb-2.5 p-0 text-meta text-vx-muted">
+                  {{ option.name }}: <b class="font-semibold text-vx-white" data-option-label="{{ forloop.index0 }}">{{ option.selected_value }}</b>
+                </legend>
+                <div class="flex flex-wrap gap-2">
+                  {%- for value in option.values -%}
+                    <label class="relative">
+                      <input
+                        type="radio"
+                        name="option-{{ forloop.parentloop.index0 }}"
+                        value="{{ value | escape }}"
+                        class="peer sr-only"
+                        data-option="{{ forloop.parentloop.index0 }}"
+                        {% if option.selected_value == value %}
+                          checked
+                        {% endif %}
+                      >
+                      <span
+                        class="inline-flex min-h-10 cursor-pointer items-center rounded-lg border border-vx-white/20 px-4 text-meta font-medium leading-auto transition duration-250 hover:border-vx-lime peer-checked:border-vx-lime peer-checked:bg-vx-lime/12 peer-checked:text-vx-lime peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-vx-lime"
+                      >
+                        {{- value -}}
+                      </span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+            <noscript>
+              <select name="id" aria-label="{{ 'products.product.variant' | t }}">
+                {%- for variant in product.variants -%}
+                  <option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
+                    {{- variant.title }} — {{ variant.price | money -}}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </noscript>
+          {%- endif -%}
+
+          <div class="grid gap-2.5">
+            <div class="grid grid-cols-[auto_1fr] gap-2.5">
+              <div
+                class="inline-flex h-13 items-center overflow-hidden rounded-lg border border-vx-white/20"
+                role="group"
+                aria-label="{{ qty_label }}"
+              >
+                <button
+                  type="button"
+                  class="grid h-full w-10.5 place-items-center text-ui transition-colors hover:bg-vx-lime hover:text-vx-black"
+                  aria-label="{{ decrease_label }}"
+                  data-qty-step="-1"
+                >
+                  {%- render 'icon', name: 'minus' -%}
+                </button>
+                <input
+                  type="number"
+                  name="quantity"
+                  value="1"
+                  min="1"
+                  max="{{ max_quantity }}"
+                  inputmode="numeric"
+                  class="no-spin min-w-7.5 max-w-10 border-0 bg-transparent p-0 text-center text-ui font-semibold leading-auto outline-0"
+                  aria-label="{{ qty_label }}"
+                  data-qty-input
+                >
+                <button
+                  type="button"
+                  class="grid h-full w-10.5 place-items-center text-ui transition-colors hover:bg-vx-lime hover:text-vx-black"
+                  aria-label="{{ increase_label }}"
+                  data-qty-step="1"
+                >
+                  {%- render 'icon', name: 'plus' -%}
+                </button>
+              </div>
+              {% render 'button',
+                as: 'button',
+                label: add_label,
+                size: 'lg',
+                attributes: 'data-add-to-cart'
+              %}
+            </div>
+            {% render 'button',
+              as: 'button',
+              label: buy_now_label,
+              variant: 'ghost',
+              block: true,
+              size: 'lg',
+              attributes: 'name="checkout" data-buy-now'
+            %}
+            <p class="text-meta text-vx-white" role="alert" data-form-error hidden>{{ error_label }}</p>
+          </div>
+        {%- endform -%}
+
+        <ul class="grid gap-2 text-checks text-vx-muted">
+          <li class="flex items-center gap-2.5">
+            <span class="text-base text-vx-lime">{% render 'icon', name: 'lock' %}</span>
+            {{ 'products.product.secure_checkout' | t }}
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="text-base text-vx-lime">{% render 'icon', name: 'doc' %}</span>
+            {{ 'products.product.shipping_taxes' | t }}
+          </li>
+        </ul>
+
+        {%- if tabs.size > 0 -%}
+          <div class="mt-2" data-tabs>
+            <div
+              class="no-scrollbar hidden gap-5.5 overflow-auto border-b border-vx-white/12 js:flex"
+              role="tablist"
+              data-tab-list
+            >
+              {%- for tab in tabs -%}
+                {%- liquid
+                  case tab
+                    when 'description'
+                      assign tab_label = 'products.product.tab_description' | t
+                    when 'ingredients'
+                      assign tab_label = 'products.product.tab_ingredients' | t
+                    when 'directions'
+                      assign tab_label = 'products.product.tab_directions' | t
+                  endcase
+                -%}
+                <button
+                  type="button"
+                  role="tab"
+                  id="ProductTab-{{ tab }}"
+                  class="relative whitespace-nowrap py-3.5 text-meta font-semibold leading-auto tracking-trust text-vx-muted transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:scale-x-0 after:bg-vx-lime after:transition-transform after:duration-400 after:ease-out-expo hover:text-vx-white is-on:text-vx-lime is-on:after:scale-x-100{% if forloop.first %} is-on{% endif %}"
+                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                  aria-controls="ProductPanel-{{ tab }}"
+                  tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+                  data-tab="{{ tab }}"
+                >
+                  {{- tab_label -}}
+                </button>
+              {%- endfor -%}
+            </div>
+
+            {%- for tab in tabs -%}
+              <div
+                id="ProductPanel-{{ tab }}"
+                role="tabpanel"
+                aria-labelledby="ProductTab-{{ tab }}"
+                class="pt-5 text-pane text-vx-white/82 [&_p+p]:mt-3"
+                data-tab-panel="{{ tab }}"
+              >
+                {%- case tab -%}
+                  {%- when 'description' -%}
+                    {{ product.description }}
+                    {%- if has_options -%}
+                      <ul class="mt-4 grid gap-2.5">
+                        {%- for option in product.options_with_values -%}
+                          <li class="flex items-center gap-2.5">
+                            <span class="text-body text-vx-lime">{% render 'icon', name: 'check' %}</span>
+                            {{ option.name | append: 's' }}: {{ option.values | join: ', ' }}
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  {%- when 'ingredients' -%}
+                    {{ ingredients | metafield_tag }}
+                  {%- when 'directions' -%}
+                    {{ directions | metafield_tag }}
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="fixed inset-x-0 bottom-0 z-55 flex translate-y-bar-hidden items-center justify-between gap-3.5 border-t border-vx-white/20 bg-vx-char/96 px-page-margin py-2.5 backdrop-blur-sticky transition-transform duration-450 ease-out-expo is-on:translate-y-0 mid:hidden"
+  data-sticky-bar
+>
+  <div>
+    <b class="block text-ui font-semibold leading-sticky">{{ product.title }}</b>
+    <span class="text-meta text-vx-muted" data-sticky-price>{{ selected.price | money }}</span>
+  </div>
+  {% render 'button', as: 'button', type: 'button', label: add_label, size: 'sm', attributes: 'data-sticky-add' %}
+</div>
+
+<script type="application/json" data-product-json>
+  {
+    "variants": [
+      {%- for variant in product.variants -%}
+        {
+          "id": {{ variant.id }},
+          "options": {{ variant.options | json }},
+          "available": {{ variant.available | json }},
+          "price": {{ variant.price | money | json }},
+          "media": {{ variant.featured_media.id | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ],
+    "labels": {
+      "add": {{ add_label | json }},
+      "soldOut": {{ sold_out_label | json }},
+      "added": {{ added_label | json }}
+    }
+  }
+</script>
+
+<script src="{{ 'product.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.main_product.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "max_quantity",
+      "label": "t:labels.max_quantity",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 10
+    }
+  ]
+}
+{% endschema %}

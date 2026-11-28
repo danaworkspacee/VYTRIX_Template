@@ -1,0 +1,62 @@
+<section class="full-width grid grid-cols-section border-b border-vx-white/12 bg-vx-black">
+  <div class="col-[2] grid grid-cols-2 gap-x-4 gap-y-8 py-11 md:grid-cols-4">
+    {%- for block in section.blocks -%}
+      <div
+        class="group grid justify-items-center gap-2.5 text-center text-value font-semibold tracking-soft text-vx-white/85"
+        data-reveal
+        style="--reveal-delay: {{ forloop.index0 | times: 0.08 }}s"
+        {{ block.shopify_attributes }}
+      >
+        <span
+          class="text-icon-lg text-vx-lime transition-transform duration-400 ease-out-expo group-hover:-translate-y-1 group-hover:scale-108"
+        >
+          {%- render 'icon', name: block.settings.icon -%}
+        </span>
+        <span>{{ block.settings.text | escape | newline_to_br }}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.values.name",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "t:sections.values.value",
+      "limit": 4,
+      "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:labels.icon",
+      "options": [
+        { "value": "zap", "label": "t:options.icons.zap" },
+        { "value": "doc", "label": "t:options.icons.doc" },
+        { "value": "lock", "label": "t:options.icons.lock" },
+        { "value": "chat", "label": "t:options.icons.chat" },
+        { "value": "flask", "label": "t:options.icons.flask" },
+        { "value": "shield", "label": "t:options.icons.shield" },
+        { "value": "dumbbell", "label": "t:options.icons.dumbbell" }
+      ],
+      "default": "shield"
+    },
+        { "type": "textarea", "id": "text", "label": "t:labels.text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.values.name",
+      "blocks": [
+        { "type": "value", "settings": { "icon": "shield", "text": "Quality\nfirst" } },
+        { "type": "value", "settings": { "icon": "dumbbell", "text": "Built for\nathletes" } },
+        { "type": "value", "settings": { "icon": "zap", "text": "Innovation\ndriven" } },
+        { "type": "value", "settings": { "icon": "chat", "text": "Healthier\ncommunity" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

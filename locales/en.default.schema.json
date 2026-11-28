@@ -13,7 +13,6 @@
     "column": "Column",
     "content": "Content",
     "custom_section": "Custom section",
-    "fonts": "Fonts",
     "footer": "Footer",
     "group": "Group",
     "header": "Header",
@@ -31,7 +30,7 @@
     "sidebar": "Sidebar",
     "text": "Text",
     "theme": "Theme",
-    "typography": "Typography"
+    "link_column": "Link column"
   },
   "labels": {
     "alignment": "Alignment",
@@ -47,9 +46,59 @@
     "page_width": "Page width",
     "show_payment_icons": "Show payment icons",
     "text_style": "Text style",
-    "text": "Text"
+    "text": "Text",
+    "logo_text": "Logo text",
+    "shop_label": "Shop link label",
+    "shop_menu": "Shop menu",
+    "shop_menu_info": "Collections shown in the Shop mega menu.",
+    "search_suggestions": "Search suggestions",
+    "search_suggestions_info": "Comma-separated words shown as quick searches.",
+    "drawer_note": "Mobile menu note",
+    "brand_text": "Brand text",
+    "copyright_note": "Copyright note",
+    "heading": "Heading",
+    "eyebrow": "Eyebrow text",
+    "fallback_image": "Bundled image",
+    "question": "Question",
+    "answer": "Answer",
+    "paragraphs_info": "Start a new line for each paragraph.",
+    "company_name": "Company name",
+    "company_name_info": "Shown in the copyright line. Defaults to the store name.",
+    "icon": "Icon",
+    "image": "Image",
+    "image_alt": "Image description",
+    "image_fallback_info": "Leave empty to use the image bundled with the theme.",
+    "heading_line_1": "Heading, first line",
+    "heading_line_2": "Heading, second line (lime)",
+    "button_label": "Button label",
+    "button_link": "Button link",
+    "subheading": "Subheading",
+    "link_label": "Link label",
+    "link_url": "Link",
+    "products": "Products",
+    "products_info": "Pick the products to feature. Leave empty to use the collection below.",
+    "collection": "Collection",
+    "collection_info": "Used when no products are picked. Empty uses all products.",
+    "max_products": "Products to show",
+    "image_focus": "Image focus",
+    "accent_text": "Accent line",
+    "accent_text_info": "Shown in lime under the heading.",
+    "highlights_header": "Highlights strip",
+    "stats_title": "Highlights title",
+    "stats_info": "Adding highlight blocks makes the banner full screen with the strip pinned to the bottom.",
+    "hero_image": "Hero image",
+    "hero_image_info": "Empty uses the collection image, then a product image.",
+    "products_per_page": "Products per page",
+    "price_filter": "Price filter",
+    "price_break_low": "Lower price break",
+    "price_break_high": "Upper price break",
+    "max_quantity": "Maximum quantity per order"
   },
   "options": {
+    "fallback_image": {
+      "about": "Athletes",
+      "gym": "Gym"
+    },
     "alignment": {
       "left": "Left",
       "center": "Center",
@@ -72,5 +121,58 @@
       "subtitle": "Subtitle",
       "normal": "Normal text"
     },
+    "icons": {
+      "zap": "Lightning",
+      "doc": "Document",
+      "lock": "Lock",
+      "chat": "Chat",
+      "flask": "Flask",
+      "shield": "Shield",
+      "dumbbell": "Dumbbell"
+    },
+    "image_focus": {
+      "center": "Center",
+      "science": "Science (product lower right)",
+      "people": "People"
+    }
+  },
+  "sections": {
+    "hero": {
+      "name": "Hero",
+      "trust_item": "Trust item"
+    },
+    "featured_products": {
+      "name": "Featured products"
+    },
+    "feature_banner": {
+      "name": "Feature banner",
+      "stat": "Highlight"
+    },
+    "mission": {
+      "name": "Mission"
+    },
+    "faq": {
+      "name": "FAQ",
+      "item": "Question"
+    },
+    "page_hero": {
+      "name": "Page hero"
+    },
+    "image_text": {
+      "name": "Image with text"
+    },
+    "values": {
+      "name": "Values",
+      "value": "Value"
+    },
+    "main_collection": {
+      "name": "Collection"
+    },
+    "main_product": {
+      "name": "Product"
+    },
+    "related_products": {
+      "name": "Related products"
+    }
   }
 }

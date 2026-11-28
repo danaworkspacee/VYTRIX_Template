@@ -1,0 +1,81 @@
+{%- liquid
+  assign fallback_asset = 'about.png'
+  if section.settings.fallback_image == 'gym'
+    assign fallback_asset = 'contact.png'
+  endif
+-%}
+
+<section class="full-width relative isolate overflow-hidden border-b border-vx-white/12">
+  <div class="absolute inset-0 -z-20 bg-vx-black">
+    {% render 'media',
+      image: section.settings.image,
+      fallback: fallback_asset,
+      fallback_width: 1672,
+      fallback_height: 941,
+      alt: section.settings.image_alt,
+      class: 'size-full object-cover object-banner',
+      loading: 'eager',
+      fetchpriority: 'high'
+    %}
+  </div>
+  <div class="absolute inset-0 -z-10 bg-banner-shade-sm md:bg-banner-shade"></div>
+
+  <div class="grid grid-cols-section">
+    <div class="col-[2] grid min-h-banner content-center justify-items-start gap-4.5 py-banner-y">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="animate-rise-slow text-trust font-semibold uppercase tracking-trust text-vx-lime">
+          {{- section.settings.eyebrow -}}
+        </p>
+      {%- endif -%}
+      {%- if section.settings.heading_line_1 != blank or section.settings.heading_line_2 != blank -%}
+        <h1 class="font-display text-section-lg font-extrabold uppercase tracking-heading">
+          {%- if section.settings.heading_line_1 != blank -%}
+            <span class="block overflow-hidden pb-ln">
+              <span class="block animate-line-up">{{ section.settings.heading_line_1 }}</span>
+            </span>
+          {%- endif -%}
+          {%- if section.settings.heading_line_2 != blank -%}
+            <span class="block overflow-hidden pb-ln">
+              <span class="block animate-line-up text-vx-lime anim-delay-120">{{ section.settings.heading_line_2 }}</span>
+            </span>
+          {%- endif -%}
+        </h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="max-w-ch46 animate-rise-slow text-lede text-vx-white/78 anim-delay-350">
+          {{- section.settings.text -}}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.page_hero.name",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:labels.image", "info": "t:labels.image_fallback_info" },
+    {
+      "type": "select",
+      "id": "fallback_image",
+      "label": "t:labels.fallback_image",
+      "options": [
+        { "value": "about", "label": "t:options.fallback_image.about" },
+        { "value": "gym", "label": "t:options.fallback_image.gym" }
+      ],
+      "default": "about"
+    },
+    { "type": "text", "id": "image_alt", "label": "t:labels.image_alt" },
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow", "default": "About VYTRIX" },
+    { "type": "text", "id": "heading_line_1", "label": "t:labels.heading_line_1", "default": "Fuel the work" },
+    { "type": "text", "id": "heading_line_2", "label": "t:labels.heading_line_2", "default": "Own the result" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "VYTRIX Nutrition makes premium supplements for people who train with purpose. Clear labels, straightforward formulas and a standard we hold ourselves to."
+    }
+  ],
+  "presets": [{ "name": "t:sections.page_hero.name" }]
+}
+{% endschema %}

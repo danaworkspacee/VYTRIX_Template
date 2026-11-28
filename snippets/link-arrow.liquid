@@ -1,0 +1,20 @@
+{% doc %}
+  Renders a small uppercase lime text link with an arrow and an underline that sweeps in on hover.
+
+  @param {string} url - Destination URL
+  @param {string} label - Link text
+  @param {string} [class] - Optional classes added to the link
+
+  @example
+  {% render 'link-arrow', url: routes.all_products_collection_url, label: 'View all' %}
+{% enddoc %}
+
+<a
+  href="{{ url }}"
+  class="group relative inline-flex items-center gap-2 pb-1.5 text-btn-sm font-bold uppercase tracking-tag text-vx-lime after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-400 after:ease-out-expo hover:after:origin-left hover:after:scale-x-100 {{ class }}"
+>
+  {{- label -}}
+  <span class="text-body transition-transform duration-300 ease-vx group-hover:translate-x-1.25">
+    {%- render 'icon', name: 'arrow-right' -%}
+  </span>
+</a>

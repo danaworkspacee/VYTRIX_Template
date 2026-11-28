@@ -1,0 +1,47 @@
+{%- liquid
+  assign paragraphs = section.settings.text | newline_to_br | split: '<br />'
+-%}
+
+<section class="full-width grid border-b border-vx-white/12 bg-vx-black mid:grid-cols-2">
+  <div class="relative min-h-75 overflow-hidden bg-vx-char mid:min-h-0">
+    {% render 'media',
+      image: section.settings.image,
+      fallback: 'our_story.png',
+      fallback_width: 1073,
+      fallback_height: 1465,
+      alt: section.settings.image_alt,
+      class: 'absolute inset-0 size-full object-cover object-center',
+      sizes: '(min-width: 900px) 50vw, 100vw'
+    %}
+  </div>
+  <div class="grid content-center gap-4.5 px-page-margin py-mission-y" data-reveal>
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="text-trust font-semibold uppercase tracking-trust text-vx-lime">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="font-display text-section-lg font-extrabold uppercase tracking-heading">
+        {{- section.settings.heading | escape | newline_to_br -}}
+      </h2>
+    {%- endif -%}
+    {%- for paragraph in paragraphs -%}
+      {%- assign paragraph_text = paragraph | strip -%}
+      {%- if paragraph_text != blank -%}
+        <p class="max-w-ch40 text-vx-white/78">{{ paragraph_text }}</p>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.image_text.name",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:labels.image", "info": "t:labels.image_fallback_info" },
+    { "type": "text", "id": "image_alt", "label": "t:labels.image_alt" },
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow", "default": "Our story" },
+    { "type": "textarea", "id": "heading", "label": "t:labels.heading", "default": "Made for people\nwho refuse to settle" },
+    { "type": "textarea", "id": "text", "label": "t:labels.text", "info": "t:labels.paragraphs_info" }
+  ],
+  "presets": [{ "name": "t:sections.image_text.name" }]
+}
+{% endschema %}

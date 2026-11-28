@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "fallback_image": "gym",
+        "image_alt": "Athlete training in a dark gym",
+        "eyebrow": "",
+        "heading_line_1": "Frequently asked",
+        "heading_line_2": "questions",
+        "text": "Find answers to common questions about our products, shipping and more."
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q-1": {
+          "type": "item",
+          "settings": {
+            "question": "What are your shipping options?",
+            "answer": "<p>Available shipping methods and rates are shown at checkout once you enter your delivery address.</p>"
+          }
+        },
+        "q-2": {
+          "type": "item",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>TODO: Add the verified delivery times before launch.</p>"
+          }
+        },
+        "q-3": {
+          "type": "item",
+          "settings": {
+            "question": "Do you offer international shipping?",
+            "answer": "<p>TODO: Confirm the shipping regions and add them here before launch.</p>"
+          }
+        },
+        "q-4": {
+          "type": "item",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>TODO: Add the approved return policy before launch.</p>"
+          }
+        },
+        "q-5": {
+          "type": "item",
+          "settings": {
+            "question": "Are your products third party tested?",
+            "answer": "<p>TODO: Add verified testing and certification details before launch. Do not publish this answer until it is confirmed.</p>"
+          }
+        },
+        "q-6": {
+          "type": "item",
+          "settings": {
+            "question": "Do you offer a money back guarantee?",
+            "answer": "<p>TODO: Confirm whether a guarantee is offered and add the terms before launch.</p>"
+          }
+        }
+      },
+      "block_order": ["q-1", "q-2", "q-3", "q-4", "q-5", "q-6"],
+      "settings": {}
+    }
+  },
+  "order": ["hero", "faq"]
+}

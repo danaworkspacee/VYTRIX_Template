@@ -13,9 +13,39 @@
   "sections": {
     "footer": {
       "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Shop",
+            "menu": "shops"
+          }
+        },
+        "company": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Company",
+            "menu": "main-menu"
+          }
+        },
+        "policies": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Policies",
+            "menu": "policies"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "company",
+        "policies"
+      ],
       "settings": {
-        "menu": "",
-        "show_payment_icons": true
+        "logo_text": "VYTRIX",
+        "brand_text": "Protein, creatine and pre-workout for people who train for the love of it.",
+        "company_name": "VYTRIX Nutrition",
+        "copyright_note": "Simulated Client Project — fictional brand, for portfolio practice."
       }
     }
   },

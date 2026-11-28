@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYTRIX — Preview viewer</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b1011;color:#F5F7F5;font:14px/1.4 Inter,system-ui,sans-serif;height:100vh;display:flex;flex-direction:column}
+  .bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(245,247,245,.12);background:#050809}
+  .bar b{letter-spacing:.2em;font-weight:800;margin-right:8px}
+  .grp{display:flex;gap:6px;flex-wrap:wrap}
+  button,select{font:inherit;color:inherit;background:#101719;border:1px solid rgba(245,247,245,.2);padding:7px 12px;cursor:pointer;transition:border-color .2s,background .2s}
+  button:hover,select:hover{border-color:#B7F52A}
+  button.on{background:#B7F52A;color:#050809;border-color:#B7F52A;font-weight:600}
+  .stage{flex:1;overflow:auto;display:grid;place-items:start center;padding:20px}
+  .frame{background:#000;border:1px solid rgba(245,247,245,.18);transform-origin:top center;transition:width .35s,height .35s}
+  iframe{width:100%;height:100%;border:0;display:block;background:#050809}
+  .sp{flex:1}
+  .dim{color:#9AA3A2;font-size:12px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>VYTRIX</b>
+  <div class="grp" id="devs"></div>
+  <select id="page" aria-label="Page"></select>
+  <div class="sp"></div>
+  <span class="dim" id="dim"></span>
+  <button id="rot">Rotate</button><button id="rel">Reload</button><button id="open">Open full</button>
+</div>
+<div class="stage" id="stage"><div class="frame" id="frame"><iframe id="fr" title="Preview"></iframe></div></div>
+<script>
+const DEV=[['Mobile',390,844],['Tablet',768,1024],['LG',1024,768],['XL',1440,900],['Full',0,0]];
+const PAGES=[['Home','#/'],['Shop','#/shop'],['Product — Whey Protein','#/product/vytrix-whey-protein'],['Product — Creatine','#/product/vytrix-creatine'],['Product — Pre-Workout','#/product/vytrix-pre-workout'],['Cart','#/cart'],['About','#/about'],['FAQ','#/faq'],['Contact','#/contact'],['Checkout (preview)','#/checkout'],['404','#/nope']];
+let cur=DEV[3],rot=false;
+const $=s=>document.querySelector(s),fr=$('#fr'),frame=$('#frame'),stage=$('#stage');
+$('#devs').innerHTML=DEV.map((d,i)=>`<button data-i="${i}">${d[0]}${d[1]?' '+d[1]:''}</button>`).join('');
+$('#page').innerHTML=PAGES.map(p=>`<option value="${p[1]}">${p[0]}</option>`).join('');
+function fit(){
+  let [n,w,h]=cur; if(rot&&w){[w,h]=[h,w]}
+  const aw=stage.clientWidth-40, ah=stage.clientHeight-40;
+  if(!w){frame.style.cssText=`width:${aw}px;height:${ah}px`;$('#dim').textContent='Full';return}
+  const s=Math.min(1,aw/w,ah/h);
+  frame.style.width=w+'px';frame.style.height=h+'px';frame.style.transform=`scale(${s})`;frame.style.marginBottom=(h*s-h)+'px';frame.style.marginRight=(w*s-w)+'px';
+  $('#dim').textContent=`${w}×${h} @ ${Math.round(s*100)}%`;
+}
+function go(){fr.src='index.html'+$('#page').value}
+document.querySelectorAll('#devs button').forEach(b=>b.onclick=()=>{cur=DEV[b.dataset.i];rot=false;mark();fit()});
+function mark(){document.querySelectorAll('#devs button').forEach(b=>b.classList.toggle('on',DEV[b.dataset.i]===cur))}
+$('#page').onchange=go;$('#rel').onclick=()=>fr.contentWindow.location.reload();
+$('#rot').onclick=()=>{rot=!rot;fit()};$('#open').onclick=()=>window.open('index.html'+$('#page').value,'_blank');
+addEventListener('resize',fit);mark();fit();go();
+</script>
+</body>
+</html>

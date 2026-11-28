@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "image_alt": "VYTRIX athletes training",
+        "eyebrow": "About VYTRIX",
+        "heading_line_1": "Fuel the work",
+        "heading_line_2": "Own the result",
+        "text": "VYTRIX Nutrition makes premium supplements for people who train with purpose. Clear labels, straightforward formulas and a standard we hold ourselves to."
+      }
+    },
+    "story": {
+      "type": "image-text",
+      "settings": {
+        "image_alt": "VYTRIX Whey Protein tubs stacked together",
+        "eyebrow": "Our story",
+        "heading": "Made for people\nwho refuse to settle",
+        "text": "VYTRIX started with a simple idea: supplements should be as serious as the people who use them. Too many labels hide more than they explain. We wanted products that are easy to understand and easy to trust.\nThe range covers the essentials of training: Whey Protein, Creatine and Pre Workout. Each product is built around a clear purpose, so you know what you are taking and why.\nProduct information lives on each product page, so you can review it before you buy."
+      }
+    },
+    "mission": {
+      "type": "mission",
+      "settings": {
+        "image_alt": "VYTRIX shaker bottle",
+        "heading": "The VYTRIX\nmission",
+        "text": "To empower individuals to achieve their highest potential through science informed nutrition."
+      }
+    },
+    "values": {
+      "type": "values",
+      "blocks": {
+        "value-1": { "type": "value", "settings": { "icon": "shield", "text": "Quality\nfirst" } },
+        "value-2": { "type": "value", "settings": { "icon": "dumbbell", "text": "Built for\nathletes" } },
+        "value-3": { "type": "value", "settings": { "icon": "zap", "text": "Innovation\ndriven" } },
+        "value-4": { "type": "value", "settings": { "icon": "chat", "text": "Healthier\ncommunity" } }
+      },
+      "block_order": ["value-1", "value-2", "value-3", "value-4"],
+      "settings": {}
+    },
+    "cta": {
+      "type": "feature-banner",
+      "settings": {
+        "image_focus": "science",
+        "heading": "Ready to\nfuel up?",
+        "text": "Explore the full VYTRIX range and find what fits your training.",
+        "button_label": "Shop all products",
+        "button_link": "shopify://collections/all"
+      }
+    }
+  },
+  "order": ["hero", "story", "mission", "values", "cta"]
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Ethiopia Guji Natural",
+    "descriptionHtml": "<p>Floral, stone fruit, and cocoa. Roasted for filter.</p>",
+    "vendor": "Nama Roastery",
+    "productType": "Coffee",
+    "tags": ["arabica", "filter", "single-origin"],
+    "status": "ACTIVE",
+    "publish": true,
+    "options": [{ "name": "Weight", "values": ["250g", "1kg"] }],
+    "variants": [
+      { "sku": "GUJI-250", "price": "12.50", "compareAtPrice": "15.00", "options": { "Weight": "250g" }, "quantity": 20 },
+      { "sku": "GUJI-1K", "price": "42.00", "options": { "Weight": "1kg" }, "quantity": 5 }
+    ],
+    "images": [{ "src": "https://images.unsplash.com/photo-1447933601403-0c6688de566e", "alt": "Coffee beans" }]
+  },
+  {
+    "title": "House Blend",
+    "description": "Chocolate, hazelnut, brown sugar. Great with milk.",
+    "vendor": "Nama Roastery",
+    "productType": "Coffee",
+    "tags": ["blend", "espresso"],
+    "status": "DRAFT",
+    "publish": false,
+    "price": "10.00",
+    "sku": "HOUSE-250",
+    "quantity": 12
+  }
+]

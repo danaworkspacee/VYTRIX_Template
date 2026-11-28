@@ -1,0 +1,41 @@
+<section class="full-width group grid border-y border-vx-white/12 bg-vx-char mid:grid-cols-mission">
+  <div class="relative min-h-75 overflow-hidden">
+    {% render 'media',
+      image: section.settings.image,
+      fallback: 'comunity.jpeg',
+      fallback_width: 2908,
+      fallback_height: 1440,
+      alt: section.settings.image_alt,
+      class: 'absolute inset-0 size-full origin-mission scale-mission object-cover object-mission transition-transform duration-1600 ease-out-expo group-hover:scale-mission-hover',
+      sizes: '(min-width: 900px) 42vw, 100vw'
+    %}
+  </div>
+  <div class="grid content-center gap-4.5 bg-mission-copy px-page-margin py-mission-y" data-reveal>
+    {%- if section.settings.heading != blank -%}
+      <h2 class="font-display text-section-lg font-extrabold uppercase tracking-heading">
+        {{- section.settings.heading | escape | newline_to_br -}}
+      </h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="max-w-ch40 text-lede text-vx-white/78">{{ section.settings.text }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.mission.name",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:labels.image", "info": "t:labels.image_fallback_info" },
+    { "type": "text", "id": "image_alt", "label": "t:labels.image_alt", "default": "VYTRIX shaker bottle" },
+    { "type": "textarea", "id": "heading", "label": "t:labels.heading", "default": "The VYTRIX\nmission" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "To empower individuals to achieve their highest potential through science-informed nutrition."
+    }
+  ],
+  "presets": [{ "name": "t:sections.mission.name" }]
+}
+{% endschema %}

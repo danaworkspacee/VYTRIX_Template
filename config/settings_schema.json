@@ -1,26 +1,11 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Skeleton",
+    "theme_name": "VYTRIX",
     "theme_version": "0.1.0",
-    "theme_author": "Shopify",
+    "theme_author": "VYTRIX Nutrition",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
-  },
-  {
-    "name": "t:general.typography",
-    "settings": [
-      {
-        "type": "header",
-        "content": "t:general.fonts"
-      },
-      {
-        "type": "font_picker",
-        "id": "type_primary_font",
-        "default": "work_sans_n4",
-        "label": "t:general.primary"
-      },
-    ]
   },
   {
     "name": "t:general.layout",
@@ -31,7 +16,7 @@
         "label": "t:labels.page_width",
         "options": [
           {
-            "value": "90rem",
+            "value": "90.5rem",
             "label": "t:options.page_width.narrow"
           },
           {
@@ -39,7 +24,7 @@
             "label": "t:options.page_width.wide"
           }
         ],
-        "default": "90rem"
+        "default": "90.5rem"
       },
       {
         "type": "range",
@@ -59,13 +44,13 @@
       {
         "type": "color",
         "id": "background_color",
-        "default": "#FFFFFF",
+        "default": "#050809",
         "label": "t:labels.background"
       },
       {
         "type": "color",
         "id": "foreground_color",
-        "default": "#333333",
+        "default": "#F5F7F5",
         "label": "t:labels.foreground"
       },
       {

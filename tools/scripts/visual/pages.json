@@ -1,0 +1,5 @@
+[
+  { "name": "home", "path": "/" },
+  { "name": "cart", "path": "/cart" },
+  { "name": "404", "path": "/does-not-exist-check-404" }
+]

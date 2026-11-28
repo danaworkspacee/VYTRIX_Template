@@ -48,5 +48,79 @@
     "submit": "Search",
     "no_results_html": "No results found for {{ terms }}",
     "results_for_html": "{{ count }} results found for {{ terms }}"
+  },
+  "header": {
+    "skip_to_content": "Skip to content",
+    "home": "{{ shop }} home",
+    "primary_navigation": "Primary",
+    "menu": "Menu",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "search": "Search",
+    "search_placeholder": "Search products",
+    "close_search": "Close search",
+    "browse": "Browse:",
+    "no_results": "No results for “{{ terms }}”.",
+    "account": "Account",
+    "cart": "Open cart",
+    "all_products": "All products"
+  },
+  "footer": {
+    "secure_checkout": "Secure checkout by Shopify"
+  },
+  "products": {
+    "card": {
+      "view_product": "View product",
+      "from": "From"
+    },
+    "product": {
+      "add_to_cart": "Add to cart",
+      "buy_now": "Buy it now",
+      "added": "Added ✓",
+      "sold_out": "Sold out",
+      "add_error": "We could not add this item to your cart. Please try again.",
+      "quantity": "Quantity",
+      "decrease_quantity": "Decrease quantity",
+      "increase_quantity": "Increase quantity",
+      "show_image": "Show image {{ number }}",
+      "variant": "Variant",
+      "reviews_count": {
+        "one": "{{ count }} review",
+        "other": "{{ count }} reviews"
+      },
+      "secure_checkout": "Secure checkout powered by Shopify",
+      "shipping_taxes": "Shipping and taxes calculated at checkout",
+      "tab_description": "Description",
+      "tab_ingredients": "Ingredients",
+      "tab_directions": "Directions"
+    }
+  },
+  "collection": {
+    "home": "Home",
+    "shop": "Shop",
+    "shop_all": "Shop all",
+    "breadcrumb": "Breadcrumb",
+    "filter_by": "Filter by:",
+    "sort_by": "Sort by:",
+    "type": "Category",
+    "flavor": "Flavor",
+    "price": "Price",
+    "price_under": "Under {{ price }}",
+    "price_range": "{{ from }} – {{ to }}",
+    "price_over": "{{ price }} and up",
+    "sort_featured": "Featured",
+    "sort_price_asc": "Price: low to high",
+    "sort_price_desc": "Price: high to low",
+    "sort_name_asc": "Name: A–Z",
+    "product_one": "[n] product",
+    "product_other": "[n] products",
+    "no_results_title": "No products found",
+    "no_results_text": "Try removing a filter.",
+    "clear_all": "Clear all",
+    "remove_filter": "Remove {{ filter }}",
+    "previous_page": "Previous page",
+    "next_page": "Next page",
+    "page": "Page {{ number }}",
+    "more_products": "More products"
   }
 }

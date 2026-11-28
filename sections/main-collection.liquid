@@ -1,0 +1,271 @@
+{%- liquid
+  assign hero_image = section.settings.image
+  unless hero_image
+    assign hero_image = collection.image
+  endunless
+  unless hero_image
+    assign first_product = collection.products.first
+    assign hero_image = first_product.images[1] | default: first_product.featured_image
+  endunless
+
+  if collection.handle == 'all'
+    assign page_title = 'collection.shop_all' | t
+  else
+    assign page_title = collection.title
+  endif
+
+  assign lede = collection.description | strip_html | strip
+  if lede == blank
+    assign lede = section.settings.text
+  endif
+
+  assign filter_by_label = 'collection.filter_by' | t
+  assign sort_by_label = 'collection.sort_by' | t
+  assign type_label = 'collection.type' | t
+  assign flavor_label = 'collection.flavor' | t
+  assign price_label = 'collection.price' | t
+
+  assign price_low = section.settings.price_break_low | times: 100
+  assign price_high = section.settings.price_break_high | times: 100
+  assign price_low_money = price_low | money_without_trailing_zeros
+  assign price_high_money = price_high | money_without_trailing_zeros
+  assign price_under_label = 'collection.price_under' | t: price: price_low_money
+  assign price_range_label = 'collection.price_range' | t: from: price_low_money, to: price_high_money
+  assign price_over_label = 'collection.price_over' | t: price: price_high_money
+  assign price_values = '0-' | append: price_low | append: '||' | append: price_low | append: '-' | append: price_high | append: '||' | append: price_high | append: '-' | split: '||'
+  assign price_labels = price_under_label | append: '||' | append: price_range_label | append: '||' | append: price_over_label | split: '||'
+-%}
+
+{% paginate collection.products by 48 %}
+  {%- liquid
+    assign page_products = collection.products
+    assign type_list = ''
+    assign flavor_list = ''
+    for product in page_products
+      if product.type != blank
+        assign type_list = type_list | append: product.type | append: '||'
+      endif
+      for option in product.options_with_values
+        if option.name == 'Flavor'
+          for option_value in option.values
+            assign flavor_list = flavor_list | append: option_value | append: '||'
+          endfor
+        endif
+      endfor
+    endfor
+    assign types = type_list | split: '||' | uniq | sort
+    assign flavors = flavor_list | split: '||' | uniq | sort
+  -%}
+
+  <section class="full-width relative isolate overflow-hidden border-b border-vx-white/12">
+    {%- if hero_image -%}
+      <div class="absolute inset-y-0 right-0 -z-20 w-phero mask-fade-50">
+        {% render 'media',
+          image: hero_image,
+          class: 'size-full animate-kenburns object-cover object-phero opacity-70',
+          sizes: '760px',
+          loading: 'eager'
+        %}
+      </div>
+    {%- endif -%}
+    <div class="absolute inset-0 -z-10 bg-phero-shade"></div>
+
+    <div class="grid grid-cols-section">
+      <div class="col-[2] grid justify-items-start gap-3 py-phero-y">
+        <nav
+          class="mb-1.5 flex max-w-phero flex-wrap gap-2 text-foot-fine text-vx-muted"
+          aria-label="{{ 'collection.breadcrumb' | t }}"
+        >
+          <a href="{{ routes.root_url }}" class="hover:text-vx-lime">{{ 'collection.home' | t }}</a>
+          <span aria-hidden="true">/</span>
+          {%- if collection.handle == 'all' -%}
+            <span aria-current="page">{{ 'collection.shop' | t }}</span>
+          {%- else -%}
+            <a href="{{ routes.all_products_collection_url }}" class="hover:text-vx-lime">{{ 'collection.shop' | t }}</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ collection.title }}</span>
+          {%- endif -%}
+        </nav>
+        <h1 class="max-w-phero font-display text-page-title font-extrabold uppercase">{{ page_title }}</h1>
+        {%- if lede != blank -%}
+          <p class="max-w-phero text-lede text-vx-muted">{{ lede }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="full-width grid grid-cols-section"
+    data-collection
+    data-per-page="{{ section.settings.products_per_page }}"
+    data-label-one="{{ 'collection.product_one' | t }}"
+    data-label-other="{{ 'collection.product_other' | t }}"
+  >
+    <div class="col-[2]">
+      <div
+        class="relative z-5 hidden flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-vx-white/12 py-4.5 js:flex"
+      >
+        <div class="flex w-full flex-wrap items-center gap-2.5 md:w-auto">
+          <span class="text-meta text-vx-muted">{{ filter_by_label }}</span>
+          {%- if types.size > 1 -%}
+            {% render 'collection-filter', key: 'type', label: type_label, values: types %}
+          {%- endif -%}
+          {%- if flavors.size > 1 -%}
+            {% render 'collection-filter', key: 'flavor', label: flavor_label, values: flavors %}
+          {%- endif -%}
+          {% render 'collection-filter', key: 'price', label: price_label, values: price_values, labels: price_labels %}
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <label class="text-meta text-vx-muted" for="CollectionSort">{{ sort_by_label }}</label>
+          <select
+            id="CollectionSort"
+            class="h-10 cursor-pointer appearance-none rounded-lg border border-vx-white/20 bg-vx-char bg-select-chevron bg-select bg-no-repeat pl-3.5 pr-8.5 text-meta transition-colors hover:border-vx-lime focus:border-vx-lime focus:outline-0"
+            data-sort
+          >
+            <option value="featured">{{ 'collection.sort_featured' | t }}</option>
+            <option value="price-asc">{{ 'collection.sort_price_asc' | t }}</option>
+            <option value="price-desc">{{ 'collection.sort_price_desc' | t }}</option>
+            <option value="name-asc">{{ 'collection.sort_name_asc' | t }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-4" data-applied></div>
+
+      <div class="min-h-105 pb-section pt-8">
+        <p class="mb-5 text-meta text-vx-muted" aria-live="polite" data-result-count></p>
+
+        <div
+          class="grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-7"
+          data-product-grid
+        >
+          {%- for product in page_products -%}
+            {%- liquid
+              assign product_flavors = ''
+              for option in product.options_with_values
+                if option.name == 'Flavor'
+                  assign product_flavors = option.values | join: '||'
+                endif
+              endfor
+            -%}
+            <div
+              data-product
+              data-type="{{ product.type | escape }}"
+              data-flavors="{{ product_flavors | escape }}"
+              data-price="{{ product.price_min }}"
+              data-title="{{ product.title | escape }}"
+            >
+              {% render 'product-card', product: product, sizes: '(min-width: 768px) 33vw, 50vw' %}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="flex justify-center gap-1.5 pt-14" data-pager hidden></div>
+
+        <div class="grid justify-items-center gap-4 py-20 text-center" data-empty hidden>
+          <span class="text-body">{% render 'icon', name: 'search' %}</span>
+          <h2 class="font-display text-section font-extrabold uppercase tracking-heading">
+            {{- 'collection.no_results_title' | t -}}
+          </h2>
+          <p class="text-vx-muted">{{ 'collection.no_results_text' | t }}</p>
+          <button
+            type="button"
+            class="inline-flex min-h-10 items-center justify-center rounded-md bg-vx-lime px-4.5 text-btn-sm font-bold uppercase tracking-btn text-vx-black transition-colors hover:bg-vx-white"
+            data-clear-filters
+          >
+            {{- 'collection.clear_all' | t -}}
+          </button>
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="flex justify-center gap-6 pt-10 text-ui text-vx-muted" aria-label="{{ 'collection.more_products' | t }}">
+            {%- if paginate.previous -%}
+              <a href="{{ paginate.previous.url }}" class="hover:text-vx-lime">{{ 'collection.previous_page' | t }}</a>
+            {%- endif -%}
+            <span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
+            {%- if paginate.next -%}
+              <a href="{{ paginate.next.url }}" class="hover:text-vx-lime">{{ 'collection.next_page' | t }}</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <template data-chip-template>
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-full border border-vx-white/20 bg-vx-char px-3.5 py-1.75 text-nav font-medium transition duration-250 hover:border-vx-lime hover:bg-vx-lime hover:text-vx-black"
+        data-remove-aria="{{ 'collection.remove_filter' | t: filter: '[label]' }}"
+      >
+        <span data-chip-label></span>
+        <span class="text-fine">{% render 'icon', name: 'x' %}</span>
+      </button>
+    </template>
+    <template data-clear-template>
+      <button
+        type="button"
+        class="ml-1.5 text-meta text-vx-muted underline underline-offset-3 hover:text-vx-lime"
+        data-clear-filters
+      >
+        {{- 'collection.clear_all' | t -}}
+      </button>
+    </template>
+    <template data-page-template>
+      <button
+        type="button"
+        class="grid size-10.5 place-items-center border border-vx-white/12 text-ui font-semibold leading-auto transition hover:enabled:border-vx-lime hover:enabled:text-vx-lime disabled:cursor-default disabled:opacity-35 is-on:border-vx-lime is-on:bg-vx-lime is-on:text-vx-black"
+        data-page-aria="{{ 'collection.page' | t: number: '[n]' }}"
+      ></button>
+    </template>
+    <template data-arrow-template>{% render 'icon', name: 'arrow-right' %}</template>
+    <template data-prev-aria>{{ 'collection.previous_page' | t }}</template>
+    <template data-next-aria>{{ 'collection.next_page' | t }}</template>
+  </section>
+{% endpaginate %}
+
+<script src="{{ 'collection-filters.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.main_collection.name",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:labels.hero_image", "info": "t:labels.hero_image_info" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "Premium supplements for your best performance."
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:labels.products_per_page",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "default": 6
+    },
+    { "type": "header", "content": "t:labels.price_filter" },
+    {
+      "type": "range",
+      "id": "price_break_low",
+      "label": "t:labels.price_break_low",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "$",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "price_break_high",
+      "label": "t:labels.price_break_high",
+      "min": 10,
+      "max": 150,
+      "step": 5,
+      "unit": "$",
+      "default": 40
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "image": "shopify://shop_images/vytrix-whey-protein-2.webp",
+        "text": "Premium supplements for your best performance.",
+        "products_per_page": 6,
+        "price_break_low": 30,
+        "price_break_high": 40
+      }
+    }
+  },
+  "order": ["main"]
+}

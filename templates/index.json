@@ -9,12 +9,179 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "trust-1": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "zap",
+            "text": "Performance-focused\nformulas"
+          }
+        },
+        "trust-2": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "doc",
+            "text": "Clear product\ninformation"
+          }
+        },
+        "trust-3": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure Shopify\ncheckout"
+          }
+        },
+        "trust-4": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "chat",
+            "text": "Support when\nyou need it"
+          }
+        }
+      },
+      "block_order": [
+        "trust-1",
+        "trust-2",
+        "trust-3",
+        "trust-4"
+      ],
+      "settings": {
+        "heading_line_1": "Fuel your",
+        "heading_line_2": "next level",
+        "text": "Premium supplements for stronger performance, better focus, and a healthier you.",
+        "button_label": "Shop now",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "featured": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Featured products",
+        "subheading": "Built for performance.",
+        "link_label": "View all",
+        "link_url": "shopify://collections/all",
+        "products": [
+          "vytrix-whey-protein",
+          "vytrix-creatine",
+          "vytrix-pre-workout"
+        ],
+        "max_products": "3"
+      }
+    },
+    "science": {
+      "type": "feature-banner",
+      "blocks": {
+        "stat-1": {
+          "type": "stat",
+          "settings": {
+            "icon": "zap",
+            "text": "Better\nperformance"
+          }
+        },
+        "stat-2": {
+          "type": "stat",
+          "settings": {
+            "icon": "doc",
+            "text": "Transparent\nlabeling"
+          }
+        },
+        "stat-3": {
+          "type": "stat",
+          "settings": {
+            "icon": "flask",
+            "text": "Science-\ninformed"
+          }
+        },
+        "stat-4": {
+          "type": "stat",
+          "settings": {
+            "icon": "shield",
+            "text": "Secure\ncheckout"
+          }
+        }
+      },
+      "block_order": [
+        "stat-1",
+        "stat-2",
+        "stat-3",
+        "stat-4"
+      ],
+      "settings": {
+        "image_focus": "science",
+        "heading": "Science-informed",
+        "heading_accent": "performance",
+        "text": "Clear labels and straightforward formulas, built to back up the work you put in at the gym.",
+        "button_label": "Learn more",
+        "button_link": "shopify://pages/science",
+      }
+    },
+    "people": {
+      "type": "feature-banner",
+      "settings": {
+        "image_focus": "people",
+        "heading": "Built for\nbetter humans",
+        "text": "We're more than just a supplement brand. We're a community of people who refuse to settle.",
+        "button_label": "Our story",
+        "button_link": "shopify://pages/about"
+      }
+    },
+    "mission": {
+      "type": "mission",
+      "settings": {
+        "image_alt": "VYTRIX shaker bottle",
+        "heading": "The VYTRIX\nmission",
+        "text": "To empower individuals to achieve their highest potential through science-informed nutrition."
+      }
+    },
+    "values": {
+      "type": "values",
+      "blocks": {
+        "value-1": {
+          "type": "value",
+          "settings": {
+            "icon": "shield",
+            "text": "Quality\nfirst"
+          }
+        },
+        "value-2": {
+          "type": "value",
+          "settings": {
+            "icon": "dumbbell",
+            "text": "Built for\nathletes"
+          }
+        },
+        "value-3": {
+          "type": "value",
+          "settings": {
+            "icon": "zap",
+            "text": "Innovation\ndriven"
+          }
+        },
+        "value-4": {
+          "type": "value",
+          "settings": {
+            "icon": "chat",
+            "text": "Healthier\ncommunity"
+          }
+        }
+      },
+      "block_order": [
+        "value-1",
+        "value-2",
+        "value-3",
+        "value-4"
+      ],
       "settings": {}
     }
   },
   "order": [
-    "main"
+    "hero",
+    "featured",
+    "science",
+    "people",
+    "mission",
+    "values"
   ]
 }

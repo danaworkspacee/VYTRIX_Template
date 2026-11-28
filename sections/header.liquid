@@ -1,65 +1,401 @@
-<header>
-  <h2 class="header__title">
-    {{ shop.name | link_to: routes.root_url }}
-  </h2>
+{%- liquid
+  assign shop_links = section.settings.shop_menu.links
+  assign all_products = collections.all
+  assign suggestions = section.settings.search_suggestions | split: ','
+  assign wordmark = section.settings.logo_text | default: shop.name
+  assign all_products_label = 'header.all_products' | t
+  assign all_thumb = all_products.featured_image | default: all_products.products.first.featured_image
+  assign panel_handles = '|'
+  assign panel_count = 0
+  for product in all_products.products limit: 50
+    if product.tags contains 'bestseller'
+      assign panel_handles = panel_handles | append: product.handle | append: '|'
+      assign panel_count = panel_count | plus: 1
+      if panel_count == 3
+        break
+      endif
+    endif
+  endfor
+  if panel_count < 3
+    for product in all_products.products limit: 50
+      assign marker = '|' | append: product.handle | append: '|'
+      unless panel_handles contains marker
+        assign panel_handles = panel_handles | append: product.handle | append: '|'
+        assign panel_count = panel_count | plus: 1
+        if panel_count == 3
+          break
+        endif
+      endunless
+    endfor
+  endif
+-%}
 
-  <div class="header__menu">
-    {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
+{%- capture icon_btn_class -%}
+  relative grid size-10 place-items-center rounded-full text-xl transition duration-250 ease-vx hover:bg-vx-white/9 hover:text-vx-lime active:scale-90
+{%- endcapture -%}
+
+{%- capture nav_link_class -%}
+  relative inline-flex items-center gap-1.5 px-3.5 py-2.5 text-nav font-semibold uppercase tracking-nav text-vx-white/80 transition-colors duration-250 hover:text-vx-white
+  after:absolute after:inset-x-3.5 after:bottom-1 after:h-0.5 after:origin-right after:scale-x-0 after:bg-vx-lime after:transition-transform after:duration-400 after:ease-out-expo
+  hover:after:origin-left hover:after:scale-x-100 is-active:text-vx-white is-active:after:origin-left is-active:after:scale-x-100
+  aria-expanded:text-vx-white aria-expanded:after:origin-left aria-expanded:after:scale-x-100
+{%- endcapture -%}
+
+{%- capture chip_class -%}
+  inline-flex items-center gap-1.5 rounded-full border border-vx-white/20 px-3.5 py-1.75 text-nav font-medium transition duration-250 hover:border-vx-lime hover:bg-vx-lime hover:text-vx-black
+{%- endcapture -%}
+
+{%- capture drawer_item_class -%}
+  flex w-full items-center justify-between border-b border-vx-white/12 py-4.5 font-display text-drawer font-bold uppercase tracking-drawer transition-colors hover:text-vx-lime
+{%- endcapture -%}
+
+  <div
+    class="full-width relative z-60 h-header transition-transform duration-450 ease-out-expo is-hidden:-translate-y-full"
+    data-header
+  >
+    <div
+      class="absolute inset-x-0 top-0 grid h-full grid-cols-section border-b border-transparent bg-vx-black transition-bar duration-350 ease-vx scrolled:h-bar-shrunk scrolled:border-vx-white/12 scrolled:bg-vx-black/78 scrolled:backdrop-blur-header"
+    >
+      <div class="col-[2] grid h-full grid-cols-header items-center lg:gap-6">
+        <button
+          type="button"
+          class="{{ icon_btn_class }} -ml-2 animate-drop-in justify-self-start lg:hidden"
+          aria-label="{{ 'header.open_menu' | t }}"
+          aria-controls="HeaderDrawer"
+          aria-expanded="false"
+          data-header-action="open-menu"
+        >
+          {% render 'icon', name: 'menu' %}
+        </button>
+
+        {% render 'logo',
+          text: wordmark,
+          class: 'origin-center animate-drop-in justify-self-center transition-transform duration-350 ease-vx anim-delay-80 scrolled:scale-90 lg:justify-self-start'
+        %}
+
+        <nav
+          class="hidden animate-drop-in items-center gap-2.5 self-stretch anim-delay-160 lg:flex"
+          aria-label="{{ 'header.primary_navigation' | t }}"
+        >
+          {%- if shop_links.size > 0 -%}
+            <div class="flex items-center" data-nav-shop>
+              <a
+                href="{{ routes.all_products_collection_url }}"
+                class="group {{ nav_link_class }}{% if request.page_type == 'collection' or request.page_type == 'product' %} is-active{% endif %}"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="HeaderMega"
+                data-mega-trigger
+              >
+                {{- section.settings.shop_label -}}
+                <span class="text-meta transition-transform duration-300 ease-vx group-aria-expanded:rotate-180">
+                  {% render 'icon', name: 'chevron-down' %}
+                </span>
+              </a>
+            </div>
+          {%- else -%}
+            <a
+              href="{{ routes.all_products_collection_url }}"
+              class="{{ nav_link_class }}{% if request.page_type == 'collection' or request.page_type == 'product' %} is-active{% endif %}"
+            >
+              {{- section.settings.shop_label -}}
+            </a>
+          {%- endif -%}
+
+          {%- for link in section.settings.menu.links -%}
+            <a
+              href="{{ link.url }}"
+              class="{{ nav_link_class }}{% if link.active %} is-active{% endif %}"
+              {% if link.active %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- link.title -}}
+            </a>
+          {%- endfor -%}
+        </nav>
+
+        <div class="-mr-2 flex animate-drop-in items-center justify-self-end gap-0.5 anim-delay-240">
+          <button
+            type="button"
+            class="{{ icon_btn_class }}"
+            aria-label="{{ 'header.search' | t }}"
+            aria-controls="HeaderSearch"
+            aria-expanded="false"
+            data-header-action="toggle-search"
+          >
+            {% render 'icon', name: 'search' %}
+          </button>
+
+          {%- if shop.customer_accounts_enabled -%}
+            <a
+              href="{{ routes.account_url }}"
+              class="{{ icon_btn_class }} hidden lg:grid"
+              aria-label="{{ 'header.account' | t }}"
+            >
+              {% render 'icon', name: 'user' %}
+            </a>
+          {%- endif -%}
+
+          <a
+            href="{{ routes.cart_url }}"
+            class="{{ icon_btn_class }}"
+            aria-label="{{ 'header.cart' | t }}"
+            data-cart-open
+          >
+            {% render 'icon', name: 'bag' %}
+            <span
+              class="absolute right-0 top-0.5 h-4.5 min-w-4.5 rounded-full bg-vx-lime px-1.25 text-center text-badge font-bold text-vx-black"
+              data-cart-count
+              {% if cart.item_count == 0 %}
+                hidden
+              {% endif %}
+            >
+              {{- cart.item_count -}}
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {%- if shop_links.size > 0 -%}
+      <div
+        id="HeaderMega"
+        class="invisible absolute inset-x-0 top-full hidden -translate-y-2 border-b border-vx-white/12 bg-vx-black opacity-0 transition-mega scrolled:top-bar-shrunk is-open:visible is-open:translate-y-0 is-open:opacity-100 lg:block"
+        data-mega
+      >
+        <div class="grid grid-cols-section">
+          <div class="col-[2] grid grid-cols-mega gap-14 pb-11 pt-9">
+            <ul class="list-none p-0">
+              <li
+                class="-translate-x-3 opacity-0 in-open:translate-x-0 in-open:opacity-100 in-open:transition-fade-move in-open:duration-500 in-open:ease-out-expo in-open:delay-stagger"
+                style="--i: 0"
+              >
+                {% render 'header-mega-link',
+                  title: all_products_label,
+                  url: routes.all_products_collection_url,
+                  count: all_products.products_count,
+                  image: all_thumb,
+                  index: 0,
+                  active: true
+                %}
+              </li>
+              {%- for link in shop_links -%}
+                <li
+                  class="-translate-x-3 opacity-0 in-open:translate-x-0 in-open:opacity-100 in-open:transition-fade-move in-open:duration-500 in-open:ease-out-expo in-open:delay-stagger"
+                  style="--i: {{ forloop.index }}"
+                >
+                  {% if link.type == 'collection_link' %}
+                    {% render 'header-mega-link',
+                      title: link.title,
+                      url: link.url,
+                      count: link.object.products_count,
+                      image: link.object.featured_image,
+                      index: forloop.index
+                    %}
+                  {% else %}
+                    {% render 'header-mega-link', title: link.title, url: link.url, index: forloop.index %}
+                  {% endif %}
+                </li>
+              {%- endfor -%}
+            </ul>
+
+            <div class="grid">
+              <div
+                class="invisible col-start-1 row-start-1 grid grid-cols-mega-cards content-start gap-5 opacity-0 transition-fade is-on:visible is-on:opacity-100 is-on"
+                data-mega-panel="0"
+              >
+                {%- for product in all_products.products limit: 50 -%}
+                  {%- assign marker = '|' | append: product.handle | append: '|' -%}
+                  {%- if panel_handles contains marker -%}
+                    {% render 'product-card', product: product, sizes: '230px' %}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              {%- for link in shop_links -%}
+                <div
+                  class="invisible col-start-1 row-start-1 grid grid-cols-mega-cards content-start gap-5 opacity-0 transition-fade is-on:visible is-on:opacity-100"
+                  data-mega-panel="{{ forloop.index }}"
+                >
+                  {%- if link.type == 'collection_link' -%}
+                    {%- for product in link.object.products limit: 3 -%}
+                      {% render 'product-card', product: product, sizes: '230px' %}
+                    {%- endfor -%}
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div
+      id="HeaderSearch"
+      class="invisible absolute inset-x-0 top-full max-h-0 overflow-hidden border-b border-vx-white/12 bg-vx-black transition-search is-open:visible is-open:max-h-search is-open:overflow-auto"
+      data-search-panel
+    >
+      <div class="grid grid-cols-section">
+        <div class="col-[2] pb-8 pt-5">
+          <form
+            action="{{ routes.search_url }}"
+            method="get"
+            role="search"
+            class="flex items-center gap-3 border-b border-vx-white/20 pb-2 text-search-icon"
+            data-predictive-url="{{ routes.predictive_search_url }}"
+          >
+            {% render 'icon', name: 'search' %}
+            <input
+              type="search"
+              name="q"
+              value=""
+              placeholder="{{ 'header.search_placeholder' | t }}"
+              aria-label="{{ 'header.search_placeholder' | t }}"
+              autocomplete="off"
+              class="min-w-0 flex-1 border-0 bg-transparent py-2.5 text-search-input outline-0 placeholder:text-vx-muted"
+              data-search-input
+            >
+            <button
+              type="button"
+              class="{{ icon_btn_class }}"
+              aria-label="{{ 'header.close_search' | t }}"
+              data-header-action="close-all"
+            >
+              {% render 'icon', name: 'x' %}
+            </button>
+          </form>
+
+          {%- if suggestions.size > 0 -%}
+            <div class="mt-4.5 flex flex-wrap items-center gap-2 text-meta text-vx-muted">
+              <span>{{ 'header.browse' | t }}</span>
+              {%- for suggestion in suggestions -%}
+                <button type="button" class="{{ chip_class }}" data-header-action="suggest" data-query="{{ suggestion | strip | escape }}">
+                  {{- suggestion | strip -}}
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          <div class="mt-5 grid gap-1" aria-live="polite" data-search-results></div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="header__icons">
-    {% if shop.customer_accounts_enabled %}
-      {{ 'icon-account.svg' | inline_asset_content | link_to: routes.account_url }}
-    {% endif %}
+  <div
+    class="invisible fixed inset-0 z-55 bg-black/60 opacity-0 backdrop-blur-scrim transition-fade is-on:visible is-on:opacity-100"
+    data-header-action="close-all"
+    data-scrim
+  ></div>
 
-    <a href="{{ routes.cart_url }}">
-      {% if cart.item_count > 0 %}
-        <sup>{{ cart.item_count }}</sup>
-      {% endif %}
+  <aside
+    id="HeaderDrawer"
+    class="invisible fixed inset-y-0 left-0 z-80 flex w-drawer -translate-x-drawer flex-col border-r border-vx-white/12 bg-vx-char transition-drawer is-open:visible is-open:translate-x-0"
+    aria-label="{{ 'header.menu' | t }}"
+    data-drawer
+  >
+    <div class="flex items-center justify-between border-b border-vx-white/12 px-5 py-4.5">
+      {% render 'logo', text: wordmark %}
+      <button
+        type="button"
+        class="{{ icon_btn_class }}"
+        aria-label="{{ 'header.close_menu' | t }}"
+        data-header-action="close-all"
+      >
+        {% render 'icon', name: 'x' %}
+      </button>
+    </div>
 
-      {{ 'icon-cart.svg' | inline_asset_content }}
-    </a>
-  </div>
-</header>
+    <nav class="flex-1 overflow-auto px-5 py-3" aria-label="{{ 'header.menu' | t }}">
+      <div class="group/acc in-open:animate-rise in-open:anim-delay-drawer" style="--i: 0">
+        <button
+          type="button"
+          class="{{ drawer_item_class }}"
+          aria-expanded="false"
+          data-header-action="toggle-acc"
+        >
+          {{- section.settings.shop_label -}}
+          {% render 'icon', name: 'chevron-down', class: 'group-[.is-open]/acc:rotate-180' %}
+        </button>
+        <div class="grid rows-closed transition-rows group-[.is-open]/acc:rows-open">
+          <div class="overflow-hidden">
+            <a
+              href="{{ routes.all_products_collection_url }}"
+              class="block border-b border-vx-white/12 py-3 pl-3.5 font-medium text-vx-muted hover:text-vx-lime"
+              data-header-action="close-all"
+            >
+              {{- 'header.all_products' | t -}}
+            </a>
+            {%- for link in shop_links -%}
+              <a
+                href="{{ link.url }}"
+                class="block border-b border-vx-white/12 py-3 pl-3.5 font-medium text-vx-muted hover:text-vx-lime"
+                data-header-action="close-all"
+              >
+                {{- link.title -}}
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
 
-{% stylesheet %}
-  header {
-    height: 5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  header a {
-    position: relative;
-    text-decoration: none;
-    color: var(--color-foreground);
-  }
-  header a sup {
-    position: absolute;
-    left: 100%;
-    overflow: hidden;
-    max-width: var(--page-margin);
-  }
-  header svg {
-    width: 2rem;
-  }
-  header .header__menu,
-  header .header__icons {
-    display: flex;
-    gap: 1rem;
-  }
-{% endstylesheet %}
+      {%- for link in section.settings.menu.links -%}
+        <a
+          href="{{ link.url }}"
+          class="{{ drawer_item_class }} in-open:animate-rise in-open:anim-delay-drawer"
+          style="--i: {{ forloop.index }}"
+          data-header-action="close-all"
+        >
+          {{- link.title -}}
+        </a>
+      {%- endfor -%}
+    </nav>
+
+    {%- if section.settings.drawer_note != blank -%}
+      <p class="border-t border-vx-white/12 px-5 py-4 text-fine text-vx-muted">{{ section.settings.drawer_note }}</p>
+    {%- endif -%}
+  </aside>
 
 {% schema %}
 {
   "name": "t:general.header",
   "settings": [
     {
+      "type": "text",
+      "id": "logo_text",
+      "label": "t:labels.logo_text",
+      "default": "VYTRIX"
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "t:labels.shop_label",
+      "default": "Shop"
+    },
+    {
+      "type": "link_list",
+      "id": "shop_menu",
+      "label": "t:labels.shop_menu",
+      "info": "t:labels.shop_menu_info"
+    },
+    {
       "type": "link_list",
       "id": "menu",
-      "label": "t:labels.menu"
+      "label": "t:labels.menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "search_suggestions",
+      "label": "t:labels.search_suggestions",
+      "info": "t:labels.search_suggestions_info",
+      "default": "Protein, Creatine, Pre-workout, Chocolate"
+    },
+    {
+      "type": "text",
+      "id": "drawer_note",
+      "label": "t:labels.drawer_note",
+      "default": "Simulated Client Project"
     }
   ]
 }

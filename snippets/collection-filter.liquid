@@ -1,0 +1,48 @@
+{% doc %}
+  Renders one dropdown of checkbox filters for the collection toolbar.
+  assets/collection-filters.js fills in the product counts, the selected-count badge and the open state.
+
+  @param {string} key - Filter key matched by the JS (`type`, `flavor`, `price`)
+  @param {string} label - Button label
+  @param {object} values - Values of the checkboxes
+  @param {object} [labels] - Visible labels, same order as `values`; defaults to the values
+
+  @example
+  {% render 'collection-filter', key: 'type', label: 'Category', values: types %}
+{% enddoc %}
+
+<div class="group/dd static md:relative" data-filter-group="{{ key }}">
+  <button
+    type="button"
+    class="inline-flex h-10 items-center gap-2.5 rounded-lg border border-vx-white/12 bg-vx-char px-3.5 text-meta font-medium leading-auto transition-colors hover:border-vx-lime group-[.is-open]/dd:border-vx-lime"
+    aria-expanded="false"
+    aria-haspopup="true"
+    data-dd-toggle
+  >
+    {{- label -}}
+    <span class="min-w-4.5 rounded-full bg-vx-lime text-center text-badge font-bold text-vx-black" data-selected-count hidden></span>
+    <span class="text-ui transition-transform duration-300 group-[.is-open]/dd:rotate-180">
+      {%- render 'icon', name: 'chevron-down' -%}
+    </span>
+  </button>
+
+  <div
+    class="invisible absolute inset-x-0 top-full z-20 grid max-h-80 min-w-0 -translate-y-1.5 overflow-auto border border-vx-white/20 bg-vx-char p-2 opacity-0 transition-dd group-[.is-open]/dd:visible group-[.is-open]/dd:translate-y-0 group-[.is-open]/dd:opacity-100 md:inset-x-auto md:left-0 md:top-dd md:min-w-55"
+    data-dd-panel
+  >
+    {%- for value in values -%}
+      <label
+        class="flex cursor-pointer items-center gap-2.5 px-2.5 py-2.25 text-ui transition-colors hover:bg-vx-white/6"
+      >
+        <input
+          type="checkbox"
+          value="{{ value | escape }}"
+          class="m-0 grid size-4 flex-none appearance-none place-items-center border border-vx-white/20 transition-colors checked:border-vx-lime checked:bg-vx-lime checked:after:h-1 checked:after:w-2 checked:after:translate-x-px checked:after:-translate-y-px checked:after:-rotate-45 checked:after:border-b-2 checked:after:border-l-2 checked:after:border-vx-black"
+          data-filter="{{ key }}"
+        >
+        {{ labels[forloop.index0] | default: value }}
+        <small class="ml-auto text-vx-muted" data-count></small>
+      </label>
+    {%- endfor -%}
+  </div>
+</div>

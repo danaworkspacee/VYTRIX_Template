@@ -1,0 +1,19 @@
+{% doc %}
+  Renders the VYTRIX wordmark as a link to the storefront home.
+
+  @param {string} [text] - Wordmark text, defaults to the shop name
+  @param {string} [class] - Optional classes added to the link
+
+  @example
+  {% render 'logo', text: section.settings.logo_text, class: 'justify-self-center' %}
+{% enddoc %}
+
+{%- assign logo_text = text | default: shop.name -%}
+
+<a
+  href="{{ routes.root_url }}"
+  class="font-display text-logo font-extrabold uppercase tracking-brand whitespace-nowrap {{ class }}"
+  aria-label="{{ 'header.home' | t: shop: shop.name }}"
+>
+  {{- logo_text -}}
+</a>

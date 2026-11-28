@@ -1,18 +1,41 @@
 {% style %}
-  {% # Loads all font variantions with display: swap %}
-  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-
   :root {
-    --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
-    --font-primary--style: {{ settings.type_primary_font.style }};
-    --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --font-primary--family: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-heading--family: 'Archivo', 'Inter', system-ui, sans-serif;
     --page-width: {{ settings.max_page_width }};
     --page-margin: {{ settings.min_page_margin }}px;
+    --header-h: 64px;
+    --section-y: 72px;
+    --color-accent: #b7f52a;
     --color-background: {{ settings.background_color }};
     --color-foreground: {{ settings.foreground_color }};
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+  }
+
+  {% # Page margin and header height step up with the viewport, same breakpoints as the HTML preview %}
+  @media (min-width: 640px) {
+    :root {
+      --page-margin: 32px;
+      --section-y: 88px;
+    }
+  }
+  @media (min-width: 768px) {
+    :root {
+      --page-margin: 40px;
+      --header-h: 72px;
+    }
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --page-margin: 48px;
+      --header-h: 76px;
+      --section-y: 104px;
+    }
+  }
+  @media (min-width: 1280px) {
+    :root {
+      --page-margin: 64px;
+      --section-y: 120px;
+    }
   }
 {% endstyle %}

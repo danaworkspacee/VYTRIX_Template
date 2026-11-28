@@ -1,56 +1,100 @@
-<footer>
-  <div class="footer__copyright">
-    &copy;
-    {{ 'now' | date: '%Y' }}
-    {{ shop.name | link_to: routes.root_url }}, {{ powered_by_link }}
-  </div>
+{%- capture footer_link_class -%}
+  justify-self-start text-ui text-vx-white/70 transition-color-move duration-300 ease-vx hover:translate-x-1.5 hover:text-vx-white
+{%- endcapture -%}
 
-  <div class="footer__links">
-    {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
-  </div>
+<footer class="full-width grid grid-cols-section border-t border-vx-white/12 bg-vx-black">
+  <div class="col-[2]">
+    <div class="grid grid-cols-2 gap-8 pb-10 pt-14 md:grid-cols-3 mid:grid-cols-footer mid:gap-12 mid:pb-14 mid:pt-18">
+      <div class="col-span-full grid content-start gap-3.5 mid:col-auto">
+        {% render 'logo', text: section.settings.logo_text %}
+        {%- if section.settings.brand_text != blank -%}
+          <p class="max-w-ch30 text-ui text-vx-muted">{{ section.settings.brand_text }}</p>
+        {%- endif -%}
+      </div>
 
-  <div class="footer__payment">
-    {% if section.settings.show_payment_icons %}
-      {% for type in shop.enabled_payment_types %}
-        {{ type | payment_type_svg_tag }}
-      {% endfor %}
-    {% endif %}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.menu.links.size > 0 -%}
+          <nav class="grid content-start gap-2.5" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+            <h2 class="mb-1.5 text-foot-title font-bold uppercase tracking-foot text-vx-lime">
+              {{- block.settings.heading -}}
+            </h2>
+            {%- for link in block.settings.menu.links -%}
+              <a href="{{ link.url }}" class="{{ footer_link_class }}">{{ link.title }}</a>
+            {%- endfor -%}
+          </nav>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 border-t border-vx-white/12 py-5.5 text-foot-fine text-vx-muted"
+    >
+      <p>
+        &copy; {{ 'now' | date: '%Y' }} {{ section.settings.company_name | default: shop.name }}.
+        {% if section.settings.copyright_note != blank %}
+          {{ section.settings.copyright_note }}
+        {% endif %}
+      </p>
+      <span class="inline-flex items-center gap-2">
+        {% render 'icon', name: 'lock' %}
+        {{ 'footer.secure_checkout' | t }}
+      </span>
+    </div>
   </div>
 </footer>
-
-{% stylesheet %}
-  footer {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 2rem;
-  }
-  footer a {
-    text-decoration: none;
-    color: var(--color-foreground);
-  }
-  footer .footer__links,
-  footer .footer__payment {
-    display: flex;
-    gap: 1rem;
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.footer",
   "settings": [
     {
-      "type": "link_list",
-      "id": "menu",
-      "label": "t:labels.menu"
+      "type": "text",
+      "id": "logo_text",
+      "label": "t:labels.logo_text",
+      "default": "VYTRIX"
     },
     {
-      "type": "checkbox",
-      "id": "show_payment_icons",
-      "label": "t:labels.show_payment_icons",
-      "default": true
+      "type": "textarea",
+      "id": "brand_text",
+      "label": "t:labels.brand_text",
+      "default": "Protein, creatine and pre-workout for people who train for the love of it."
+    },
+    {
+      "type": "text",
+      "id": "company_name",
+      "label": "t:labels.company_name",
+      "info": "t:labels.company_name_info"
+    },
+    {
+      "type": "text",
+      "id": "copyright_note",
+      "label": "t:labels.copyright_note",
+      "default": "Simulated Client Project — fictional brand, for portfolio practice."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_column",
+      "name": "t:general.link_column",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:labels.heading",
+          "default": "Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "t:labels.menu"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.footer"
     }
   ]
 }

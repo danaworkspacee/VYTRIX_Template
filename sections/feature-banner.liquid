@@ -1,0 +1,149 @@
+{%- liquid
+  assign has_stats = false
+  if section.blocks.size > 0
+    assign has_stats = true
+  endif
+
+  case section.settings.image_focus
+    when 'science'
+      assign focus_class = 'object-science'
+      assign fallback_asset = 'collections.jpeg'
+      assign fallback_width = 2752
+      assign fallback_height = 1536
+    when 'people'
+      assign focus_class = 'object-people'
+      assign fallback_asset = 'about.png'
+      assign fallback_width = 1672
+      assign fallback_height = 941
+    else
+      assign focus_class = 'object-banner'
+  endcase
+
+  assign image_class = 'size-full object-cover transition-transform duration-1600 ease-out-expo group-hover/banner:scale-105 ' | append: focus_class
+-%}
+
+<section
+  class="full-width group/banner relative isolate overflow-hidden border-y border-vx-white/12{% if has_stats %} flex min-h-svh flex-col{% endif %}"
+>
+  <div class="absolute inset-y-0 right-0 -z-20 w-full">
+    {% render 'media',
+      image: section.settings.image,
+      fallback: fallback_asset,
+      fallback_width: fallback_width,
+      fallback_height: fallback_height,
+      alt: section.settings.image_alt,
+      class: image_class
+    %}
+  </div>
+  <div class="absolute inset-0 -z-10 bg-banner-shade-sm md:bg-banner-shade"></div>
+
+  <div class="grid grid-cols-section{% if has_stats %} min-h-105 flex-1{% endif %}">
+    <div
+      class="col-[2] grid content-center justify-items-start gap-4.5{% if has_stats %} items-center pb-10 pt-16{% else %} min-h-banner py-banner-y{% endif %}"
+      data-reveal
+    >
+      {%- if section.settings.heading != blank -%}
+        <h2
+          class="font-display text-section-lg font-extrabold uppercase tracking-heading {% if has_stats %}max-w-banner-lg{% else %}max-w-banner{% endif %}"
+        >
+          {{- section.settings.heading | escape | newline_to_br -}}
+          {%- if section.settings.heading_accent != blank -%}
+            <br><span class="text-vx-lime">{{ section.settings.heading_accent }}</span>
+          {%- endif -%}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="text-vx-white/78 {% if has_stats %}max-w-banner-lg{% else %}max-w-banner{% endif %}">
+          {{- section.settings.text -}}
+        </p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        {% render 'button',
+          url: section.settings.button_link,
+          label: section.settings.button_label,
+          icon: 'arrow-right',
+          size: 'sm'
+        %}
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if has_stats -%}
+    <div class="relative z-1 grid grid-cols-section border-t border-vx-white/12 bg-vx-panel">
+      <div class="col-[2] grid gap-4 pb-6.5 pt-5.5">
+        <div class="grid grid-cols-2 gap-x-3 gap-y-4.5 mid:grid-cols-4">
+          {%- for block in section.blocks -%}
+            <div
+              class="group grid justify-items-center gap-3 pt-1.5 text-center mid:grid-flow-col mid:items-center mid:justify-start mid:justify-items-start mid:gap-3.5 mid:text-left"
+              data-reveal
+              style="--reveal-delay: {{ forloop.index0 | times: 0.08 }}s"
+              {{ block.shopify_attributes }}
+            >
+              <span
+                class="box-content rounded-full border border-vx-white/20 p-2.5 text-icon-md text-vx-lime transition duration-400 ease-out-expo group-hover:-translate-y-0.75 group-hover:scale-110 group-hover:border-vx-lime"
+              >
+                {%- render 'icon', name: block.settings.icon -%}
+              </span>
+              <h3 class="text-trust font-semibold uppercase tracking-trust text-vx-white/85">
+                {{- block.settings.text | escape | newline_to_br -}}
+              </h3>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.feature_banner.name",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:labels.image", "info": "t:labels.image_fallback_info" },
+    { "type": "text", "id": "image_alt", "label": "t:labels.image_alt" },
+    {
+      "type": "select",
+      "id": "image_focus",
+      "label": "t:labels.image_focus",
+      "options": [
+        { "value": "banner", "label": "t:options.image_focus.center" },
+        { "value": "science", "label": "t:options.image_focus.science" },
+        { "value": "people", "label": "t:options.image_focus.people" }
+      ],
+      "default": "banner"
+    },
+    { "type": "textarea", "id": "heading", "label": "t:labels.heading", "default": "Built for\nbetter humans" },
+    { "type": "text", "id": "heading_accent", "label": "t:labels.accent_text", "info": "t:labels.accent_text_info" },
+    { "type": "textarea", "id": "text", "label": "t:labels.text" },
+    { "type": "text", "id": "button_label", "label": "t:labels.button_label" },
+    { "type": "url", "id": "button_link", "label": "t:labels.button_link" },
+    { "type": "header", "content": "t:labels.highlights_header" },
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "t:sections.feature_banner.stat",
+      "limit": 4,
+      "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:labels.icon",
+      "options": [
+        { "value": "zap", "label": "t:options.icons.zap" },
+        { "value": "doc", "label": "t:options.icons.doc" },
+        { "value": "lock", "label": "t:options.icons.lock" },
+        { "value": "chat", "label": "t:options.icons.chat" },
+        { "value": "flask", "label": "t:options.icons.flask" },
+        { "value": "shield", "label": "t:options.icons.shield" },
+        { "value": "dumbbell", "label": "t:options.icons.dumbbell" }
+      ],
+      "default": "zap"
+    },
+        { "type": "textarea", "id": "text", "label": "t:labels.text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:sections.feature_banner.name" }]
+}
+{% endschema %}

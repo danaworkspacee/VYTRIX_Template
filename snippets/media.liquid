@@ -1,0 +1,56 @@
+{% doc %}
+  Renders a section image: the merchant's image_picker upload when set, otherwise a theme asset
+  from the HTML preview so the design works before any upload.
+
+  @param {image} [image] - Image from an image_picker setting
+  @param {string} [fallback] - Theme asset file name used when `image` is blank
+  @param {number} [fallback_width] - Width of the fallback asset in pixels
+  @param {number} [fallback_height] - Height of the fallback asset in pixels
+  @param {string} [alt] - Alt text, empty for decorative images
+  @param {string} [class] - Classes added to the img
+  @param {string} [sizes] - The `sizes` attribute
+  @param {string} [loading] - `lazy` (default) or `eager`
+  @param {string} [fetchpriority] - `high` for the LCP image
+
+  @example
+  {% render 'media',
+    image: section.settings.image,
+    fallback: 'hero.jpeg',
+    fallback_width: 2752,
+    fallback_height: 1536,
+    class: 'size-full object-cover',
+    loading: 'eager',
+    fetchpriority: 'high'
+  %}
+{% enddoc %}
+
+{%- liquid
+  assign media_loading = loading | default: 'lazy'
+  assign media_sizes = sizes | default: '100vw'
+-%}
+
+{%- if image -%}
+  {{
+    image
+    | image_url: width: 2000
+    | image_tag:
+      class: class,
+      alt: alt,
+      widths: '640, 960, 1280, 1600, 2000',
+      sizes: media_sizes,
+      loading: media_loading,
+      fetchpriority: fetchpriority
+  }}
+{%- elsif fallback != blank -%}
+  <img
+    src="{{ fallback | asset_url }}"
+    alt="{{ alt | escape }}"
+    class="{{ class }}"
+    width="{{ fallback_width }}"
+    height="{{ fallback_height }}"
+    loading="{{ media_loading }}"
+    {% if fetchpriority != blank %}
+      fetchpriority="{{ fetchpriority }}"
+    {% endif %}
+  >
+{%- endif -%}

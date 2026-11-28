@@ -1,0 +1,70 @@
+{% doc %}
+  Renders a button-styled link or button: a solid fill that wipes to a contrasting colour on hover,
+  with an optional arrow icon that nudges forward.
+
+  @param {string} label - Button text
+  @param {string} [url] - Destination URL, renders a link
+  @param {string} [as] - `button` renders a <button> (use with `type`) instead of a link
+  @param {string} [type] - Button type, defaults to `submit`
+  @param {string} [variant] - `ghost` for the outlined button, anything else for the lime one
+  @param {string} [size] - `sm` or `lg`, anything else for the default height
+  @param {boolean} [block] - Full width
+  @param {string} [icon] - Icon name for the trailing icon, see the `icon` snippet
+  @param {string} [attributes] - Extra attributes for the element, e.g. `data-add-to-cart` (trusted, theme-authored strings only)
+  @param {string} [class] - Optional classes added to the element
+
+  @example
+  {% render 'button', url: routes.all_products_collection_url, label: 'Shop now', icon: 'arrow-right' %}
+  {% render 'button', as: 'button', label: 'Add to cart', size: 'lg', attributes: 'data-add-to-cart' %}
+  {% render 'button', as: 'button', label: 'Buy it now', variant: 'ghost', block: true, attributes: 'name="checkout"' %}
+{% enddoc %}
+
+{%- liquid
+  case size
+    when 'sm'
+      assign size_class = 'min-h-10 px-4.5 text-btn-sm'
+    when 'lg'
+      assign size_class = 'min-h-13 px-6.5 text-nav'
+    else
+      assign size_class = 'min-h-12 px-6.5 text-nav'
+  endcase
+
+  if variant == 'ghost'
+    assign variant_class = 'bg-transparent text-vx-white shadow-ring-ghost hover:text-vx-black hover:shadow-ring-ghost-hover focus-visible:text-vx-black'
+    assign fill_class = 'bg-vx-lime'
+  else
+    assign variant_class = 'bg-vx-lime text-vx-black is-added:bg-vx-white'
+    assign fill_class = 'bg-vx-white'
+  endif
+
+  if block
+    assign block_class = 'w-full'
+  endif
+-%}
+
+{%- capture button_class -%}
+  group relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-md font-bold uppercase tracking-btn transition-btn duration-350 ease-vx active:scale-98 disabled:cursor-not-allowed disabled:opacity-60 {{ size_class }} {{ variant_class }} {{ block_class }} {{ class }}
+{%- endcapture -%}
+
+{%- capture button_content -%}
+  <span
+    class="absolute inset-0 -z-10 translate-y-fill-hidden {{ fill_class }} transition-transform duration-400 ease-out-expo group-hover:translate-y-0 group-focus-visible:translate-y-0"
+    aria-hidden="true"
+  ></span>
+  <span data-button-label>{{ label }}</span>
+  {%- if icon != blank -%}
+    <span class="text-base transition-transform duration-300 ease-vx group-hover:translate-x-1">
+      {%- render 'icon', name: icon -%}
+    </span>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if as == 'button' -%}
+  <button type="{{ type | default: 'submit' }}" class="{{ button_class }}" {{ attributes }}>
+    {{- button_content -}}
+  </button>
+{%- else -%}
+  <a href="{{ url }}" class="{{ button_class }}" {{ attributes }}>
+    {{- button_content -}}
+  </a>
+{%- endif -%}

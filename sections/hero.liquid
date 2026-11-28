@@ -1,0 +1,118 @@
+<section class="full-width relative isolate flex min-h-hero flex-col overflow-hidden border-b border-vx-white/12">
+  <div class="absolute inset-0 -z-10 overflow-hidden bg-vx-black">
+    {% render 'media',
+      image: section.settings.image,
+      fallback: 'hero.jpeg',
+      fallback_width: 2752,
+      fallback_height: 1536,
+      alt: section.settings.image_alt,
+      class: 'size-full origin-hero animate-kenburns object-cover object-hero-sm md:object-hero',
+      loading: 'eager',
+      fetchpriority: 'high'
+    %}
+    <div class="absolute inset-0 bg-hero-shade-sm md:bg-hero-shade"></div>
+  </div>
+
+  <div class="grid min-h-105 flex-1 grid-cols-section">
+    <div class="col-[2] flex flex-col justify-center pb-10 pt-16">
+      <h1 class="font-display text-display font-extrabold uppercase tracking-tight-display">
+        <span class="block overflow-hidden pb-ln">
+          <span class="block animate-line-up">{{ section.settings.heading_line_1 }}</span>
+        </span>
+        <span class="block overflow-hidden pb-ln">
+          <span class="block animate-line-up text-vx-lime anim-delay-120">{{ section.settings.heading_line_2 }}</span>
+        </span>
+      </h1>
+      {%- if section.settings.text != blank -%}
+        <p class="mt-5.5 max-w-ch46 animate-rise-slow text-lede text-vx-muted anim-delay-350">
+          {{- section.settings.text -}}
+        </p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <div class="mt-8 flex animate-rise-slow flex-wrap gap-3.5 anim-delay-500">
+          {% render 'button',
+            url: section.settings.button_link,
+            label: section.settings.button_label,
+            icon: 'arrow-right'
+          %}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="grid grid-cols-section border-t border-vx-white/12 bg-vx-panel">
+      <div class="col-[2] grid grid-cols-2 gap-x-4 gap-y-5 py-5.5 md:grid-cols-4">
+        {%- for block in section.blocks -%}
+          <div
+            class="group flex items-center gap-3 text-trust font-semibold uppercase tracking-trust text-vx-white/85"
+            {{ block.shopify_attributes }}
+          >
+            <span
+              class="box-content flex-none rounded-full border border-vx-white/20 p-2.5 text-lg text-vx-white transition duration-400 ease-out-expo group-hover:-translate-y-0.75 group-hover:scale-110 group-hover:border-vx-lime group-hover:text-vx-lime"
+            >
+              {%- render 'icon', name: block.settings.icon -%}
+            </span>
+            <span>{{ block.settings.text | escape | newline_to_br }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.hero.name",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:labels.image", "info": "t:labels.image_fallback_info" },
+    { "type": "text", "id": "image_alt", "label": "t:labels.image_alt" },
+    { "type": "text", "id": "heading_line_1", "label": "t:labels.heading_line_1", "default": "Fuel your" },
+    { "type": "text", "id": "heading_line_2", "label": "t:labels.heading_line_2", "default": "next level" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "Premium supplements for stronger performance, better focus, and a healthier you."
+    },
+    { "type": "text", "id": "button_label", "label": "t:labels.button_label", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "t:labels.button_link" }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "t:sections.hero.trust_item",
+      "limit": 4,
+      "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:labels.icon",
+      "options": [
+        { "value": "zap", "label": "t:options.icons.zap" },
+        { "value": "doc", "label": "t:options.icons.doc" },
+        { "value": "lock", "label": "t:options.icons.lock" },
+        { "value": "chat", "label": "t:options.icons.chat" },
+        { "value": "flask", "label": "t:options.icons.flask" },
+        { "value": "shield", "label": "t:options.icons.shield" },
+        { "value": "dumbbell", "label": "t:options.icons.dumbbell" }
+      ],
+      "default": "zap"
+    },
+        { "type": "textarea", "id": "text", "label": "t:labels.text", "default": "Performance-focused\nformulas" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.hero.name",
+      "blocks": [
+        { "type": "trust_item", "settings": { "icon": "zap", "text": "Performance-focused\nformulas" } },
+        { "type": "trust_item", "settings": { "icon": "doc", "text": "Clear product\ninformation" } },
+        { "type": "trust_item", "settings": { "icon": "lock", "text": "Secure Shopify\ncheckout" } },
+        { "type": "trust_item", "settings": { "icon": "chat", "text": "Support when\nyou need it" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

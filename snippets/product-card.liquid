@@ -1,0 +1,68 @@
+{% doc %}
+  Renders a product card: square media with a hover image swap and zoom,
+  a "View product" bar on hover, the title and the price.
+
+  @param {product} product - The product to render
+  @param {string} [sizes] - The `sizes` attribute for the images
+  @param {string} [loading] - `lazy` (default) or `eager`
+
+  @example
+  {% render 'product-card', product: product, sizes: '230px' %}
+{% enddoc %}
+
+{%- liquid
+  assign card_sizes = sizes | default: '(min-width: 1024px) 25vw, 50vw'
+  assign card_loading = loading | default: 'lazy'
+  assign second_image = product.images[1]
+-%}
+
+<a href="{{ product.url }}" class="group relative block">
+  <span
+    class="relative block aspect-square overflow-hidden rounded-xl border border-transparent bg-vx-char transition-colors duration-350 group-hover:border-vx-lime/55"
+  >
+    {%- if product.featured_image -%}
+      {{
+        product.featured_image
+        | image_url: width: 480, height: 480, crop: 'center'
+        | image_tag:
+          class: 'absolute inset-0 size-full object-cover transition-card-img group-hover:scale-107',
+          alt: product.featured_image.alt,
+          widths: '240, 360, 480',
+          sizes: card_sizes,
+          loading: card_loading
+      }}
+    {%- endif -%}
+    {%- if second_image -%}
+      {{
+        second_image
+        | image_url: width: 480, height: 480, crop: 'center'
+        | image_tag:
+          class: 'absolute inset-0 size-full object-cover opacity-0 transition-card-img group-hover:scale-107 group-hover:opacity-100',
+          alt: '',
+          widths: '240, 360, 480',
+          sizes: card_sizes,
+          loading: 'lazy'
+      }}
+    {%- endif -%}
+    <span
+      class="absolute inset-x-0 bottom-0 z-2 flex translate-y-bar-hidden items-center justify-between rounded-card-bar bg-vx-black/86 px-3.5 py-3 text-tag font-bold uppercase tracking-tag backdrop-blur-bar transition-card-bar group-focus-within:translate-y-0 group-hover:translate-y-0 no-hover:hidden"
+    >
+      {{- 'products.card.view_product' | t }}
+      <span class="text-base text-vx-lime">{% render 'icon', name: 'arrow-right' %}</span>
+    </span>
+  </span>
+
+  <span class="grid gap-1 pt-3.5">
+    <h3 class="text-body font-semibold leading-card transition-colors group-hover:text-vx-lime">
+      {{- product.title | escape -}}
+    </h3>
+    <span class="text-body font-bold leading-auto">
+      {%- if product.price_varies -%}
+        <small class="mr-1 font-medium text-vx-muted">{{ 'products.card.from' | t }}</small>
+        {{- product.price_min | money -}}
+      {%- else -%}
+        {{- product.price | money -}}
+      {%- endif -%}
+    </span>
+  </span>
+</a>
