@@ -40,7 +40,9 @@
   "password": {
     "title": "This shop is private",
     "password": "Password",
-    "enter": "Enter"
+    "enter": "Enter",
+    "hint": "Enter the store password to continue.",
+    "owner_login": "Store owner? Log in"
   },
   "search": {
     "title": "Search",
